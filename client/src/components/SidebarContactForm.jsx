@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 export default function SidebarContactForm() {
@@ -11,6 +11,7 @@ export default function SidebarContactForm() {
   });
   const [captchaTimestamp, setCaptchaTimestamp] = useState(Date.now());
   const [errorMsg, setErrorMsg] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
 
   const handleInputChange = (e) => {
@@ -24,38 +25,38 @@ export default function SidebarContactForm() {
 
   const validateForm = () => {
     const { name, email, phone, message, security_code } = formData;
-    if (!name || name === 'Name' || name.trim() === '' || !isNaN(name)) {
-      alert("Please enter the Name..");
+    if (!name || name.trim() === '' || !isNaN(name)) {
+      alert("Please enter a valid Name");
       return false;
     }
-    if (!email || email === 'Email Address') {
-      alert("Please enter the Email...");
+    if (!email) {
+      alert("Please enter your Email Address");
       return false;
     }
     const atpos = email.indexOf("@");
     const dotpos = email.lastIndexOf(".");
     if (atpos < 1 || dotpos < atpos + 2 || dotpos + 2 >= email.length) {
-      alert("Not a valid e-mail address");
+      alert("Please enter a valid Email Address");
       return false;
     }
-    if (!phone || phone === 'Phone No.' || phone.trim() === '') {
-      alert("Please enter the phone No.");
+    if (!phone || phone.trim() === '') {
+      alert("Please enter your phone number");
       return false;
     }
     if (isNaN(phone)) {
-      alert("Enter the valid Mobile Number (Like : 9566137117)");
+      alert("Please enter a valid numeric phone number");
       return false;
     }
     if (phone.length < 10 || phone.length > 11) {
-      alert("Your Mobile Number must be of 10-11 Integers");
+      alert("Your Phone Number must be between 10 and 11 digits");
       return false;
     }
-    if (!message || message === 'Message' || message.trim() === '') {
-      alert("Please enter the Message.");
+    if (!message || message.trim() === '') {
+      alert("Please enter your Message");
       return false;
     }
-    if (!security_code || security_code === 'Security Code' || security_code.trim() === '') {
-      alert("Please enter the Security Code.");
+    if (!security_code || security_code.trim() === '') {
+      alert("Please enter the Security Code");
       return false;
     }
     return true;
@@ -66,6 +67,7 @@ export default function SidebarContactForm() {
     if (!validateForm()) return;
 
     setErrorMsg('');
+    setSubmitting(true);
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -85,78 +87,102 @@ export default function SidebarContactForm() {
     } catch (err) {
       setErrorMsg('Network error. Please try again later.');
       console.error(err);
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
-    <figure className="widget">
-      <figcaption>
-        <h4>Contact Us</h4>
-      </figcaption>
-      <div className="relative">
-        {errorMsg && (
-          <div style={{ color: '#ef5f3b', fontSize: '12px', marginBottom: '10px', textAlign: 'left', fontWeight: 'bold' }}>
-            {errorMsg}
-          </div>
-        )}
-        <form id="contact_form" onSubmit={handleSubmit}>
+    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h4 className="text-slate-900 text-lg font-bold border-l-4 border-cyan-500 pl-3 mb-5 uppercase tracking-wide">
+        Quick Inquiry
+      </h4>
+      {errorMsg && (
+        <div className="rounded-xl bg-red-50 border border-red-100 p-3 mb-4 text-xs text-red-600 font-semibold flex items-center gap-1.5">
+          <i className="bi bi-exclamation-triangle-fill"></i> {errorMsg}
+        </div>
+      )}
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <div>
           <input 
             type="text" 
             name="name" 
-            placeholder="Name" 
+            placeholder="Your Name" 
             value={formData.name}
             onChange={handleInputChange}
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-cyan-500 focus:ring-2 focus:ring-cyan-100 focus:outline-none transition duration-200"
           />
+        </div>
+        <div>
           <input 
-            type="text" 
+            type="email" 
             name="email" 
-            placeholder="Email" 
+            placeholder="Email Address" 
             value={formData.email}
             onChange={handleInputChange}
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-cyan-500 focus:ring-2 focus:ring-cyan-100 focus:outline-none transition duration-200"
           />
+        </div>
+        <div>
           <input 
             type="text" 
             name="phone" 
-            placeholder="Phone No." 
+            placeholder="Phone Number" 
             value={formData.phone}
             onChange={handleInputChange}
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-cyan-500 focus:ring-2 focus:ring-cyan-100 focus:outline-none transition duration-200"
           />
-          
-          <div style={{ margin: '10px 0', display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <img 
-              src={`/api/captcha?t=${captchaTimestamp}`} 
-              alt="Captcha" 
-              style={{ cursor: 'pointer', height: '40px', background: '#fff', border: '1px solid #ccc' }}
-              onClick={reloadCaptcha}
-              title="Click to reload captcha"
-            />
-            <span style={{ fontSize: '10px', color: '#666', cursor: 'pointer' }} onClick={reloadCaptcha}>Reload</span>
-          </div>
+        </div>
+        
+        {/* Captcha display */}
+        <div className="flex items-center justify-between gap-3 bg-slate-50 border border-slate-100 p-2.5 rounded-xl">
+          <img 
+            src={`/api/captcha?t=${captchaTimestamp}`} 
+            alt="Captcha Code" 
+            style={{ height: '38px' }}
+            onClick={reloadCaptcha}
+            className="cursor-pointer bg-white border border-slate-200 rounded-lg hover:brightness-95 transition"
+            title="Click to refresh captcha"
+          />
+          <button 
+            type="button" 
+            onClick={reloadCaptcha}
+            className="text-xs text-cyan-600 hover:text-cyan-500 transition font-medium flex items-center gap-1"
+          >
+            <i className="bi bi-arrow-clockwise"></i> Reload
+          </button>
+        </div>
 
+        <div>
           <input 
+            type="text"
             name="security_code" 
-            type="text" 
-            placeholder="Security Code" 
+            placeholder="Enter Captcha Code" 
             value={formData.security_code}
             onChange={handleInputChange}
-            style={{ height: 'auto' }}
-          /> 
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-cyan-500 focus:ring-2 focus:ring-cyan-100 focus:outline-none transition duration-200 text-center"
+          />
+        </div> 
+
+        <div>
           <textarea 
             name="message" 
-            placeholder="Message" 
-            rows="9"
+            placeholder="Describe your requirements..." 
+            rows="4"
             value={formData.message}
             onChange={handleInputChange}
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-cyan-500 focus:ring-2 focus:ring-cyan-100 focus:outline-none transition duration-200 resize-none"
           ></textarea>
-          
-          <input 
-            type="submit" 
-            value="Send" 
-            className="button_style_03_large arrow" 
-            style={{ width: '100%', cursor: 'pointer' }}
-          />
-        </form>
-      </div>
-    </figure>
+        </div>
+        
+        <button 
+          type="submit" 
+          disabled={submitting}
+          className="w-full rounded-xl bg-cyan-600 py-3 text-center text-sm font-semibold text-white shadow-lg hover:bg-cyan-500 active:scale-95 disabled:bg-slate-300 disabled:shadow-none transition duration-200 cursor-pointer shadow-cyan-900/10"
+        >
+          {submitting ? 'Sending Request...' : 'Send Enquiry'}
+        </button>
+      </form>
+    </div>
   );
 }

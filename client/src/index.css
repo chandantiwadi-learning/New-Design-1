@@ -1,52 +1,106 @@
 @import "tailwindcss";
 
-/* Responsive Typography Overrides for Mobile & Tablet Display Compatibility */
-@media (max-width: 1024px) {
+@layer base {
+  :root {
+    font-family: 'Outfit', sans-serif;
+  }
+
   body {
-    font-size: 15px !important;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  /* Custom Webkit Scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9; /* slate-100 */
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #0d8bc5; /* brand blue */
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #0879af;
   }
 }
 
-@media (max-width: 768px) {
-  body {
-    font-size: 13.5px !important;
-  }
-  h1 {
-    font-size: 2.2em !important;
-  }
-  h2 {
-    font-size: 1.8em !important;
-  }
-  h3 {
-    font-size: 1.5em !important;
-  }
-  h4 {
-    font-size: 1.25em !important;
-  }
-  p {
-    line-height: 1.45 !important;
-  }
+/* ---------------------------------------------------- */
+/* Legacy Hexagon Outline CSS mapping (Center Icons)   */
+/* ---------------------------------------------------- */
+.hex_elem_rounded {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 25px;
+  border-left: 1px solid #d4d4d4;
+  border-right: 1px solid #d4d4d4;
+  margin: 0 auto 8px;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
 }
 
-@media (max-width: 480px) {
-  body {
-    font-size: 12.5px !important;
-  }
-  h1 {
-    font-size: 1.8em !important;
-  }
-  h2 {
-    font-size: 1.5em !important;
-  }
-  h3 {
-    font-size: 1.3em !important;
-  }
-  h4 {
-    font-size: 1.1em !important;
-  }
-  
-  /* Make maps and blocks fit on very small screens */
-  iframe {
-    height: 250px !important;
-  }
+.hex_elem_rounded::before,
+.hex_elem_rounded::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -1px;
+  width: 44px;
+  height: 25px;
+  border-left: 1px solid #d4d4d4;
+  border-right: 1px solid #d4d4d4;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.hex_elem_rounded::before {
+  transform: rotate(60deg);
+}
+
+.hex_elem_rounded::after {
+  transform: rotate(-60deg);
+}
+
+/* Icons inside the hexagon */
+.hex_elem_rounded > i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 14px;
+  color: #0d8bc5; /* Brand Blue */
+  z-index: 10;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+/* Hover and Active highlights: make hexagon borders and icons white! */
+.active-tab .hex_elem_rounded,
+.active-tab .hex_elem_rounded::before,
+.active-tab .hex_elem_rounded::after,
+li:hover .hex_elem_rounded,
+li:hover .hex_elem_rounded::before,
+li:hover .hex_elem_rounded::after {
+  border-left-color: #ffffff !important;
+  border-right-color: #ffffff !important;
+}
+
+.active-tab .hex_elem_rounded > i,
+li:hover .hex_elem_rounded > i {
+  color: #ffffff !important;
+}
+
+/* Custom UI Utilities for Redesigned Aesthetics */
+.hexagon-mask {
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.premium-card {
+  @apply relative overflow-hidden rounded-2xl bg-white border border-slate-200 p-6 shadow-sm transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:border-cyan-500/20;
 }

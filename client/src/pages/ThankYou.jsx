@@ -1,37 +1,41 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 
 export default function ThankYou() {
   return (
     <>
       <Helmet>
-        <title>HEX INDIA FASTENERS - Thank You</title>
+        <title>HEX INDIA FASTENERS - Inquiry Received</title>
       </Helmet>
 
-      <section className="main secondary_page">
-        {/* Start title container */}
-        <div className="title_container type_3 t_align_center">
-          <div className="container">
-            <ul className="path_list clearfix">
-              <li>Home</li>
-              <li><i></i>Thank You</li>
-            </ul>
-            <h1 style={{ color: '#fff' }}>Thank You</h1>
-          </div>
-        </div>
+      {/* Main Container */}
+      <section className="py-20 flex items-center justify-center min-h-[50vh] bg-slate-50">
+        <div className="container mx-auto px-4 text-center">
+          <div className="max-w-md mx-auto bg-white border border-slate-200 rounded-3xl p-10 shadow-lg flex flex-col items-center gap-6 animate-float">
+            
+            {/* Success icon */}
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-cyan-50 border border-cyan-100 text-cyan-600 text-3xl">
+              <i className="bi bi-check-circle-fill"></i>
+            </div>
+            
+            <div>
+              <h1 className="text-3xl font-extrabold text-slate-900 mb-2">Inquiry Received</h1>
+              <p className="text-slate-500 text-sm leading-relaxed">
+                Thank you for contacting Hex India Fasteners. Our sales representative has received your request and will get back to you shortly with a detailed technical quote.
+              </p>
+            </div>
 
-        <section className="page_padding grey_text_color">
-          <div className="container">
-            <div className="row">
-              <main className="span12">
-                <h2 className="content_items_title m_top_10" style={{ color: '#0d8bc5' }}>Thank You</h2>
-                <div className="row" style={{ display: 'flex', justifyContent: 'center', padding: '30px 0' }}>
-                  <img src="/images/thank.png" alt="Thank You" style={{ display: 'block', margin: '0 auto' }} />
-                </div>
-              </main>
+            <div className="mt-2 w-full flex flex-col gap-3">
+              <Link 
+                to="/" 
+                className="w-full rounded-xl bg-cyan-600 py-3 text-center text-sm font-semibold text-white shadow-md hover:bg-cyan-500 transition duration-200"
+              >
+                Back to Homepage
+              </Link>
             </div>
           </div>
-        </section>
+        </div>
       </section>
     </>
   );

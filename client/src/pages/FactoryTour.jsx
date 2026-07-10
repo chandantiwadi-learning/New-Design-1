@@ -1,116 +1,107 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import ScrollReveal from '../components/ScrollReveal';
 
 export default function FactoryTour() {
   return (
     <>
       <Helmet>
-        <title>HEX INDIA FASTENERS - Factory Tour</title>
+        <title>HEX INDIA FASTENERS - Factory Tour & Capacity</title>
         <meta name="description" content="Take a virtual tour of the Hex India Fasteners manufacturing plant and inspect our parameters." />
       </Helmet>
 
-      <section className="main secondary_page">
-        {/* Start title container */}
-        <div className="title_container type_3 t_align_center">
-          <div className="container">
-            <ul className="path_list clearfix">
-              <li>Home</li>
-              <li><i></i>Factory Tour</li>
-            </ul>
-            <h1 style={{ color: '#fff', fontSize: '3em' }}>Factory Tour</h1>
+      {/* Header Banner */}
+      <section className="relative py-20 bg-slate-900 overflow-hidden">
+        <div className="absolute inset-0 bg-slate-950/60 z-10"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-cyan-900/30 via-slate-950/10 to-slate-950 z-0"></div>
+        <div className="container mx-auto px-4 md:px-6 relative z-20 text-center flex flex-col items-center gap-3">
+          <ul className="flex items-center gap-2 text-xs md:text-sm text-slate-400 font-medium">
+            <li><Link to="/" className="hover:text-[#0d8bc5] transition">Home</Link></li>
+            <li className="text-slate-600">/</li>
+            <li className="text-cyan-400">Factory Tour</li>
+          </ul>
+          <h1 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight mt-2">
+            Factory Tour
+          </h1>
+        </div>
+      </section>
+
+      {/* Capabilities Block */}
+      <section className="py-20 bg-white overflow-hidden">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            
+            {/* Table Details */}
+            <div className="lg:col-span-7 flex flex-col gap-6">
+              <ScrollReveal>
+                <span className="text-[#0d8bc5] font-semibold tracking-wider text-xs md:text-sm uppercase border-l-4 border-[#0d8bc5] pl-3">
+                  Machining Capacities
+                </span>
+                <h2 className="text-3xl font-extrabold text-slate-900 leading-tight">
+                  Our Manufacturing Parameters
+                </h2>
+              </ScrollReveal>
+
+              <ScrollReveal delay={150}>
+                <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm mt-2">
+                  <table className="min-w-full divide-y divide-slate-200 text-sm">
+                    <thead className="bg-slate-50">
+                      <tr>
+                        <th className="px-6 py-4 text-left font-bold text-slate-900">Process/Parameter</th>
+                        <th className="px-6 py-4 text-left font-bold text-slate-900">Diameter Capacity</th>
+                        <th className="px-6 py-4 text-left font-bold text-slate-900">Length Capacity / Details</th>
+                      </tr>
+                    </thead>
+                    <tbody className="bg-white divide-y divide-slate-100 text-slate-600">
+                      {[
+                        { name: 'CNC turning', diam: 'up to Ø400mm', length: 'length up to 3000mm' },
+                        { name: 'CNC long turning', diam: 'up to Ø36.3mm', length: 'length up to 800mm' },
+                        { name: 'Standard turning', diam: 'up to Ø400mm', length: 'length up to 6000mm' },
+                        { name: 'Burnishing/roller compression', diam: 'up to Ø400mm', length: 'length up to 6000mm' },
+                        { name: 'CNC milling', diam: 'x = 600mm / y = 2000mm', length: 'z = 600mm' },
+                        { name: 'Centre grinding', diam: 'up to Ø260mm', length: 'length up to 1500mm' },
+                        { name: 'CNC alignment', diam: 'up to Ø60mm', length: 'length up to 1500mm' },
+                        { name: 'Standard alignment', diam: 'up to Ø90mm', length: 'length up to 2500mm' },
+                        { name: 'Thread rolling', diam: 'M6 up to M210', length: 'length up to 6000mm' },
+                        { name: 'Hot forming', diam: 'up to Ø60mm', length: 'length up to 2000mm' },
+                        { name: 'Heat treatment', diam: 'up to Ø300mm', length: 'length up to 900mm' },
+                        { name: 'Gearing/serration', diam: 'miscellaneous', length: 'wear protection' },
+                        { name: 'Deep-hole drilling', diam: 'Ø 4 up to Ø 60mm', length: 'length up to 2000mm' },
+                        { name: 'Surface finishing', diam: 'protection layers', length: 'nitration, induction hardening, galvanic & chemical coatings' }
+                      ].map((row, idx) => (
+                        <tr key={idx} className="hover:bg-slate-50 transition">
+                          <td className="px-6 py-3.5 font-semibold text-slate-900">{row.name}</td>
+                          <td className="px-6 py-3.5">{row.diam}</td>
+                          <td className="px-6 py-3.5">{row.length}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </ScrollReveal>
+            </div>
+
+            {/* Image Details */}
+            <div className="lg:col-span-5 flex flex-col gap-6 lg:sticky lg:top-28 h-fit">
+              <ScrollReveal delay={200}>
+                <div className="relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg group">
+                  <div className="absolute inset-0 bg-[#0d8bc5]/10 opacity-0 group-hover:opacity-100 transition duration-300 z-10"></div>
+                  <img src="/images/factory-tour.jpg" alt="Factory Tour Machine" className="w-full h-[450px] object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+              </ScrollReveal>
+              <ScrollReveal delay={300}>
+                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col gap-3">
+                  <h4 className="font-bold text-slate-900 text-base">Quality Assurance Capacity</h4>
+                  <p className="text-slate-500 text-xs leading-relaxed text-justify">
+                    Our facility is equipped with raw material storage, sizing saws, automated CNC lines, heat treatment furnaces, and test laboratories ensuring full calibration compliance.
+                  </p>
+                </div>
+              </ScrollReveal>
+            </div>
+
           </div>
         </div>
-
-        <section className="page_padding grey_text_color">
-          <div className="container">
-            <div className="row">
-              <main className="span12">
-                <h2 className="content_items_title m_top_10" style={{ color: '#0d8bc5' }}>Our Manufacturing Parameters:</h2>
-                <div className="row">
-                  <div className="span6">
-                    <table className="table table-bordered cap-table" style={{ width: '100%' }}>
-                      <tbody>
-                        <tr>
-                          <td>
-                            <p><strong>CNC turning</strong></p>
-                            <p><strong>CNC long turning</strong></p>
-                            <p><strong>Standard turning</strong></p>
-                            <p><strong>Burnishing/roller compression</strong></p>
-                            <p><strong>CNC milling</strong></p>
-                            <p><strong>Centre grinding</strong></p>
-                            <p><strong>CNC alignment</strong></p>
-                            <p><strong>Standard alignment</strong></p>
-                            <p><strong>Thread rolling</strong></p>
-                            <p><strong>Hot forming</strong></p>
-                            <p><strong>Heat treatment</strong></p>
-                            <p><strong>Gearing/serration</strong></p>
-                            <p><strong>Deep-hole drilling</strong></p>
-                            <p><strong>Surface finishing</strong></p>
-                          </td>
-                          <td>
-                            <p>up to Ø400mm</p>
-                            <p>up to Ø36,3mm</p>
-                            <p>up to Ø400mm</p>
-                            <p>up to Ø400mm</p>
-                            <p>x= 600mm</p>
-                            <p>up to Ø260mm</p>
-                            <p>up to Ø60mm</p>
-                            <p>up to Ø90mm</p>
-                            <p>M6 up to M210</p>
-                            <p>up to Ø60mm</p>
-                            <p>up to Ø300mm</p>
-                            <p>miscellaneous</p>
-                            <p>Ø 4 up to Ø 60mm</p>
-                            <p>wear protection</p>
-                            <p>corrosion protection</p>
-                          </td>
-                          <td style={{ width: '90px' }}>
-                            <p>&nbsp;</p>
-                            <p>&nbsp;</p>
-                            <p>&nbsp;</p>
-                            <p>&nbsp;</p>
-                            <p>y= 2000mm</p>
-                            <p>&nbsp;</p>
-                            <p>&nbsp;</p>
-                            <p>&nbsp;</p>
-                            <p>&nbsp;</p>
-                            <p>&nbsp;</p>
-                            <p>&nbsp;</p>
-                            <p>&nbsp;</p>
-                            <p>&nbsp;</p>
-                            <p>&nbsp;</p>
-                            <p>&nbsp;</p>
-                          </td>
-                          <td>
-                            <p>length up to 3000mm</p>
-                            <p>length up to 800mm</p>
-                            <p>length up to 6000mm</p>
-                            <p>length up to 6000mm</p>
-                            <p>z= 600mm</p>
-                            <p>length up to 1500mm</p>
-                            <p>length up to 1500mm</p>
-                            <p>length up to 2500mm</p>
-                            <p>length up to 6000mm</p>
-                            <p>length up to 2000mm</p>
-                            <p>length up to 900mm</p>
-                            <p>&nbsp;</p>
-                            <p>length up to 2000mm</p>
-                            <p>nitration, induction hardening, etc.</p>
-                            <p>galvanic and chemical coatings</p>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <div className="span6">
-                    <img src="/images/factory-tour.jpg" alt="factory tour" style={{ display: 'block', margin: '0px auto' }} />
-                  </div>
-                </div>
-                <br />
-              </main>
-            </div>
-          </div>
-        </section>
       </section>
     </>
   );

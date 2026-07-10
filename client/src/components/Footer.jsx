@@ -1,120 +1,113 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 export default function Footer() {
-  const scrollToTop = (e) => {
-    e.preventDefault();
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer className="footer parallax">
-      <div className="footer_cornice">
-        <div className="container">
-          <div className="relative">
-            <div className="skew_elem_01"></div>
-            <div className="skew_elem_02"></div>
+    <footer className="relative bg-slate-100 text-slate-600 border-t border-slate-200 pt-16 pb-8">
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+          
+          {/* Col 1: Overview */}
+          <div className="flex flex-col gap-4">
+            <h5 className="text-slate-900 text-base font-bold tracking-wider uppercase border-l-4 border-[#0d8bc5] pl-3">
+              Hex India Fasteners
+            </h5>
+            <p className="text-sm leading-relaxed text-slate-500 text-justify">
+              One of the leading Exporters, Manufacturers & Stockists of high-quality Fasteners. Available in various forms such as Stainless Steel, Duplex Steel, Copper Alloy, Carbon Steel, and Super Alloys.
+            </p>
           </div>
-        </div>
-      </div>
-      <div className="container">
-        <div className="row footer_inner">
-          <div className="span3 offset2_5 t_align_right">
-            <figure>
-              <figcaption>
-                <h5>HEX INDIA FASTENERS</h5>
-              </figcaption>
-              <p>
-                <span className="white">Hex India Fasteners</span> is one of the leading Exporter, Manufacturer & Stockist of Fasteners which are available in various forms such as Stainless Steel, Duplex Steel, Copper & Copper alloys, Carbon Steel and so forth.
-              </p>
-            </figure>
-            <hr className="divider_type_01" />
-          </div>
-          <div className="span1 t_align_center">
-            <div className="footer_logo_container">
-              <img src="/images/footer_logo.png" alt="" />
-            </div>
-            <ul className="social_icons_type_01">
-              <li>
-                <a href="#">
-                  <div className="default"><i className="icon-twitter"></i></div>
-                  <div className="active">
-                    <div className="clean_cornice"><span></span><span></span><span></span></div>
-                    <div className="clean_cornice_2"></div>
-                    <i className="icon-twitter"></i>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a href="#">
-                  <div className="default"><i className="icon-facebook"></i></div>
-                  <div className="active">
-                    <div className="clean_cornice"><span></span><span></span><span></span></div>
-                    <div className="clean_cornice_2"></div>
-                    <i className="icon-facebook"></i>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a href="#">
-                  <div className="default"><i className="icon-google-plus"></i></div>
-                  <div className="active">
-                    <div className="clean_cornice"><span></span><span></span><span></span></div>
-                    <div className="clean_cornice_2"></div>
-                    <i className="icon-google-plus"></i>
-                  </div>
-                </a>
-              </li>
+
+          {/* Col 2: Navigation Links */}
+          <div className="flex flex-col gap-4">
+            <h5 className="text-slate-900 text-base font-bold tracking-wider uppercase border-l-4 border-[#0d8bc5] pl-3">
+              Quick Navigation
+            </h5>
+            <ul className="flex flex-col gap-2.5 text-sm">
+              <li><Link to="/" className="hover:text-[#0d8bc5] transition font-semibold">Home</Link></li>
+              <li><Link to="/about-us" className="hover:text-[#0d8bc5] transition font-semibold">About Us</Link></li>
+              <li><Link to="/factory-tour" className="hover:text-[#0d8bc5] transition font-semibold">Factory Tour</Link></li>
+              <li><Link to="/contact" className="hover:text-[#0d8bc5] transition font-semibold">Contact Us</Link></li>
             </ul>
           </div>
-          <div className="span5">
-            <figure>
-              <figcaption>
-                <h5>Contact Info</h5>
-              </figcaption>
-              <ul className="address_list">
-                <li className="address">
-                  107/111, Matka Building, Office No. 4, Gr. Floor, Dr. M. G. Mahimtura Marg, 3rd Kumbharwada, Mumbai – 400 004 Maharashtra, India.
-                </li>
-                <li className="phone">
-                  <a href="tel:+912266518841">+91 22 6651 8841</a> / <a href="tel:+912266363268">+91 22 6636 3268</a>
-                </li>
-                <li className="mail">
-                  <a href="mailto:sales@hexindiafasteners.com">sales@hexindiafasteners.com</a>
-                </li>
-                <li className="web">
-                  <a href="http://www.hexindiafasteners.com" target="_blank" rel="noopener noreferrer">www.hexindiafasteners.com</a>
-                </li>
-              </ul>
-            </figure>
-            <hr className="divider_type_01" />
+
+          {/* Col 3: Contact & Socials */}
+          <div className="flex flex-col gap-4">
+            <h5 className="text-slate-900 text-base font-bold tracking-wider uppercase border-l-4 border-[#0d8bc5] pl-3">
+              Get in Touch
+            </h5>
+            <ul className="flex flex-col gap-3 text-sm">
+              <li className="flex items-start gap-2.5">
+                <i className="bi bi-geo-alt text-[#0d8bc5] text-base mt-0.5"></i>
+                <span className="leading-snug">107/111, Matka Building, Dr. M. G. Mahimtura Marg, 3rd Kumbharwada, Mumbai – 400 004, India.</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <i className="bi bi-telephone text-[#0d8bc5] text-base"></i>
+                <a href="tel:+912266518841" className="hover:text-[#0d8bc5] transition font-semibold">+91 22 6651 8841</a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <i className="bi bi-envelope text-[#0d8bc5] text-base"></i>
+                <a href="mailto:sales@hexindiafasteners.com" className="hover:text-[#0d8bc5] transition font-semibold">sales@hexindiafasteners.com</a>
+              </li>
+            </ul>
+            
+            {/* Social icons block */}
+            <div className="flex items-center gap-3 mt-2">
+              <a href="#" className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-500 hover:bg-[#0d8bc5] hover:text-white transition duration-300 shadow-sm">
+                <i className="bi bi-twitter"></i>
+              </a>
+              <a href="#" className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-500 hover:bg-[#0d8bc5] hover:text-white transition duration-300 shadow-sm">
+                <i className="bi bi-facebook"></i>
+              </a>
+              <a href="#" className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-500 hover:bg-[#0d8bc5] hover:text-white transition duration-300 shadow-sm">
+                <i className="bi bi-google"></i>
+              </a>
+            </div>
+          </div>
+
+          {/* Col 4: Location Map */}
+          <div className="flex flex-col gap-4">
+            <h5 className="text-slate-900 text-base font-bold tracking-wider uppercase border-l-4 border-[#0d8bc5] pl-3">
+              Office Location
+            </h5>
+            <div className="w-full h-40 rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+              <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15093.452223730259!2d72.827307!3d18.959567!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xf0a4490654a6349e!2sECO+STEEL+ENGINEERING!5e0!3m2!1sen!2sin!4v1507702132063" 
+                className="w-full h-full border-0"
+                allowFullScreen="" 
+                loading="lazy"
+                title="Google Maps Location"
+              ></iframe>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Separator */}
+        <div className="h-px w-full bg-slate-200 mb-8"></div>
+
+        {/* Footer Bottom */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left text-xs text-slate-400">
+          <div>
+            Copyright © {new Date().getFullYear()} <span className="text-slate-600 font-semibold">HEX INDIA FASTENERS</span> | All Rights Reserved
+          </div>
+          <div>
+            Designed & Developed by <a href="http://www.nuwebwave.com/" target="_blank" rel="noopener noreferrer" className="hover:text-[#0d8bc5] transition font-medium">Nuwebwave Technologies</a>
           </div>
         </div>
-        <div className="row footer_inner">
-          <iframe 
-            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15093.452223730259!2d72.827307!3d18.959567!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xf0a4490654a6349e!2sECO+STEEL+ENGINEERING!5e0!3m2!1sen!2sin!4v1507702132063" 
-            width="100%" 
-            height="350" 
-            style={{ border: 0 }} 
-            allowFullScreen="" 
-            loading="lazy"
-            title="Google Maps Location"
-          ></iframe>
-        </div>
       </div>
-      <div className="copyright_container t_align_center">
-        <div className="container">
-          Copyrights © 2017 <span className="white">HEX INDIA FASTENERS</span> | All Rights Reserved | <br /> 
-          Designed & Developed By <a href="http://www.nuwebwave.com/" target="_blank" rel="noopener noreferrer">Nuwebwave Technologies Pvt Ltd</a>
-        </div>
-      </div>
-      <a className="scrolltop color_hexagon" onClick={scrollToTop} style={{ cursor: 'pointer' }}>
-        <span></span>
-        <span></span>
-        <span></span>
-      </a>
+
+      {/* Floating Action Scroll-To-Top Button */}
+      <button 
+        onClick={scrollToTop}
+        className="fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0d8bc5] border border-[#0d8bc5] text-white shadow-lg hover:bg-[#0b7bb0] hover:-translate-y-1 transition duration-300"
+        title="Scroll to Top"
+      >
+        <i className="bi bi-chevron-up text-lg font-bold"></i>
+      </button>
     </footer>
   );
 }

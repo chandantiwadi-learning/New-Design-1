@@ -7,24 +7,20 @@ export default function Layout({ children }) {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    // Scroll to top of page on route change
-    window.scrollTo(0, 0);
-
-    // Run theme hookups after DOM mounts
-    const timer = setTimeout(() => {
-      if (window.initializeHexIndiaTheme) {
-        window.initializeHexIndiaTheme();
-      }
-    }, 150);
-
-    return () => clearTimeout(timer);
+    // Smooth reset scroll position to top of page on route change
+    window.scrollTo({
+      top: 0,
+      behavior: 'instant'
+    });
   }, [pathname]);
 
   return (
-    <>
+    <div className="flex flex-col min-h-screen bg-slate-50 text-slate-800">
       <Header />
-      {children}
+      <div className="flex-grow">
+        {children}
+      </div>
       <Footer />
-    </>
+    </div>
   );
 }

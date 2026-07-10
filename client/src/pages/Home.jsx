@@ -1,391 +1,297 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import ScrollReveal from '../components/ScrollReveal';
+
+const slides = [
+  {
+    image: '/images/slider2.jpg',
+    title: 'The Right Supplier For',
+    highlight: 'Your Applications',
+    desc: 'Providing high-integrity fastening solutions to critical core industries worldwide.'
+  },
+  {
+    image: '/images/slider1.jpg',
+    title: 'Delivering Excellence in',
+    highlight: 'Stainless & High-Nickel Alloys',
+    desc: 'Meeting the extreme demands of quality-critical and harsh operating environments.'
+  },
+  {
+    image: '/images/slider3.jpg',
+    title: 'Precision Engineered',
+    highlight: 'Industrial Fasteners',
+    desc: 'Exporters, Manufacturers & Stockists of bolts, nuts, studs, screws, and washers.'
+  }
+];
 
 export default function Home() {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % slides.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <>
       <Helmet>
-        <title>HEX INDIA FASTENERS - Home</title>
-        <meta name="description" content="Leading Manufacturer, Exporter & Stockist of Fasteners, Bolts, Nuts, Screws and Washers in Stainless Steel, Inconel, Monel, Hastelloy, Carbon Steel, Alloy Steel." />
+        <title>HEX INDIA FASTENERS - Premium Fastener Manufacturers</title>
+        <meta name="description" content="One of the leading Exporters, Manufacturers & Stockists of Fasteners, Bolts, Nuts, Screws, and Washers in Stainless Steel, Alloy, Duplex, Inconel, and Monel." />
       </Helmet>
 
-      {/* Start slider part */}
-      <div className="bannercontainer">
-        <ul>
-          <li data-transition="slotzoom-vertical" data-slotamount="5" data-masterspeed="300">
-            <img src="/images/slider2.jpg" alt="" />
-            <div className="caption skew_sublayer fade fadeout" data-x="37" data-y="0" data-speed="700" data-start="1500" data-easing="easeOutBack"></div>
-            <div className="caption skew_sublayer_02 fade fadeout" data-x="-14" data-y="0" data-speed="700" data-start="1500" data-easing="easeOutBack"></div>
-            <div className="caption fade fade-out" data-x="415" data-y="65" data-speed="700" data-start="1500">
-              <img className="layer_01" src="/images/layerslider_layer_03.png" alt="" style={{ width: '340px', height: '340px' }} />
-            </div>
-            <div className="caption fade fade-out" data-x="415" data-y="65" data-speed="500" data-start="1500">
-              <img className="layer_02" src="/images/layerslider_layer_04.png" alt="" style={{ width: '340px', height: '340px' }} />
-            </div>
-            <div className="caption fade fade-out" data-x="418" data-y="65" data-speed="700" data-start="1500">
-              <img className="layer_03" src="/images/layerslider_layer_05.png" alt="" style={{ width: '340px', height: '340px' }} />
-            </div>
-            <div className="caption fade fade-out layer_03" data-x="513" data-y="191" data-speed="700" data-start="1500">
-              <img src="/images/demo.png" alt="" />
-            </div>
-            <div className="caption lft layer_text_type_04" data-x="30" data-y="180" data-speed="500" data-end="400" data-easing="easeOutQuart" data-start="1780">
-              The right <strong style={{ fontSize: '30px' }}>SUPPLIER </strong>for
-            </div>
-            <div className="caption lft layer_text_type_01" data-x="765" data-y="275" data-speed="500" data-easing="easeOutQuart" data-start="1890" style={{ fontSize: '16px', color: '#fff' }}>
-              Email : sales@hexindiafasteners.com or fill-out our <strong style={{ color: '#81efeb' }}>ONLINE FORM.</strong>
-            </div>
-            <div className="caption lft layer_text_type_02" data-x="35" data-y="235" data-speed="500" data-easing="easeOutQuart" data-start="2060" style={{ fontSize: '25px' }}>
-              your <strong style={{ fontSize: '30px' }}>APPLICATIONS</strong>.
-            </div>
-            <div className="caption lft layer_text_type_04" data-x="25" data-y="280" data-speed="500" data-easing="easeOutQuart" data-start="1900" style={{ fontSize: '16px' }}>
-              Providing high quality fasteners to various <strong style={{ color: '#fff' }}>INDUSTRIES</strong>
-            </div>
-            <div className="caption lfb layer_text_type_04" data-x="775" data-y="233" data-speed="500" data-easing="easeOutQuart" data-start="2070" style={{ fontSize: '29px' }}>
-              on your custom project.
-            </div>
-            <div className="caption lft layer_text_type_05" data-x="775" data-y="180" data-speed="500" data-easing="easeOutQuart" data-start="1910">
-              Get a <strong style={{ color: '#81efeb' }}>CUSTOM</strong> quote
-            </div>
-          </li>
-          <li data-transition="slotzoom-vertical" data-slotamount="5" data-masterspeed="300">
-            <img src="/images/slider1.jpg" alt="" />
-            <div className="caption skew_sublayer fade fadeout" data-x="37" data-y="0" data-speed="700" data-start="1500" data-easing="easeOutBack"></div>
-            <div className="caption skew_sublayer_02 fade fadeout" data-x="-14" data-y="0" data-speed="700" data-start="1500" data-easing="easeOutBack"></div>
-            <div className="caption fade fade-out" data-x="415" data-y="65" data-speed="700" data-start="1500">
-              <img className="layer_01" src="/images/layerslider_layer_03.png" alt="" style={{ width: '340px', height: '340px' }} />
-            </div>
-            <div className="caption fade fade-out" data-x="415" data-y="65" data-speed="500" data-start="1500">
-              <img className="layer_02" src="/images/layerslider_layer_04.png" alt="" style={{ width: '340px', height: '340px' }} />
-            </div>
-            <div className="caption fade fade-out" data-x="418" data-y="65" data-speed="700" data-start="1500">
-              <img className="layer_03" src="/images/layerslider_layer_05.png" alt="" style={{ width: '340px', height: '340px' }} />
-            </div>
-            <div className="caption fade fade-out layer_03" data-x="513" data-y="191" data-speed="700" data-start="1500">
-              <img src="/images/demo.png" alt="" />
-            </div>
-            <div className="caption lft layer_text_type_04" data-x="25" data-y="185" data-speed="500" data-end="400" data-easing="easeOutQuart" data-start="1780">
-              Delivering <strong style={{ color: '#fff' }}>EXCELLENCE in</strong>
-            </div>
-            <div className="caption lft layer_text_type_05" data-x="25" data-y="235" data-speed="500" data-easing="easeOutQuart" data-start="2060">
-              Stainless Steel, High Tensile,
-            </div>
-            <div className="caption lfb layer_text_type_02 t_align_left" data-x="755" data-y="250" data-speed="1000" data-easing="easeOutQuart" data-start="1800" style={{ fontSize: '25px' }}>
-              <strong style={{ fontSize: '30px', color: '#81efeb' }}>QUALITY</strong> critical environments.
-            </div>
-            <div className="caption lfb layer_text_type_04" data-x="25" data-y="289" data-speed="500" data-easing="easeOutQuart" data-start="1940">
-              Duplex & High Nickel
-            </div>
-            <div className="caption lft layer_text_type_05" data-x="755" data-y="185" data-speed="500" data-easing="easeOutQuart" data-start="1910">
-              Meeting the extreme demands of
-            </div>
-          </li>
-          <li data-transition="slotzoom-vertical" data-slotamount="5" data-masterspeed="300">
-            <img src="/images/slider3.jpg" alt="" />
-            <div className="caption skew_sublayer fade fadeout" data-x="37" data-y="0" data-speed="700" data-start="1500" data-easing="easeOutBack"></div>
-            <div className="caption skew_sublayer_02 fade fadeout" data-x="-14" data-y="0" data-speed="700" data-start="1500" data-easing="easeOutBack"></div>
-            <div className="caption fade fade-out" data-x="415" data-y="65" data-speed="700" data-start="1500">
-              <img className="layer_01" src="/images/layerslider_layer_03.png" alt="" style={{ width: '340px', height: '340px' }} />
-            </div>
-            <div className="caption fade fade-out" data-x="415" data-y="65" data-speed="500" data-start="1500">
-              <img className="layer_02" src="/images/layerslider_layer_04.png" alt="" style={{ width: '340px', height: '340px' }} />
-            </div>
-            <div className="caption fade fade-out" data-x="418" data-y="65" data-speed="700" data-start="1500">
-              <img className="layer_03" src="/images/layerslider_layer_05.png" alt="" style={{ width: '340px', height: '340px' }} />
-            </div>
-            <div className="caption fade fade-out layer_03" data-x="513" data-y="191" data-speed="700" data-start="1500">
-              <img src="/images/demo.png" alt="" />
-            </div>
-            <div className="caption lfb layer_text_type_04" data-x="25" data-y="265" data-speed="500" data-easing="easeOutQuart" data-start="2020" style={{ fontSize: '23px' }}>
-              delivering an exceptional <strong style={{ fontSize: '29px', color: '#fff' }}>SERVICE</strong>.
-            </div>
-            <div className="caption lft layer_text_type_04" data-x="755" data-y="265" data-speed="500" data-easing="easeOutQuart" data-start="1890">
-              <strong style={{ fontSize: '35px', color: '#fff' }}>FASTENERS</strong> for your custom project.
-            </div>
-            <div className="caption lft layer_text_type_02" data-x="25" data-y="225" data-speed="500" data-easing="easeOutQuart" data-start="2060" style={{ fontSize: '25px' }}>
-              <strong style={{ color: '#81efeb', fontSize: '35px' }}>TIME</strong> is <span style={{ fontSize: '29px' }}>Critical</span>
-            </div>
-            <div className="caption lft layer_text_type_05" data-x="855" data-y="225" data-speed="500" data-easing="easeOutQuart" data-start="1910">
-              <strong style={{ color: '#81efeb' }}>CUSTOMIZED</strong> high integrity
-            </div>
-          </li>
-        </ul>
-      </div>
-      {/* End slider part */}
+      {/* Hero Banner Section */}
+      <section className="relative w-full h-[600px] overflow-hidden bg-slate-950">
+        {slides.map((slide, idx) => (
+          <div 
+            key={idx}
+            className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ${idx === activeSlide ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}
+          >
+            {/* Background image overlay */}
+            <div className="absolute inset-0 bg-slate-950/70 z-10"></div>
+            <img 
+              src={slide.image} 
+              alt={slide.title} 
+              className={`w-full h-full object-cover object-center transition-transform duration-[6000ms] ease-out ${idx === activeSlide ? 'scale-105' : 'scale-100'}`}
+            />
 
-      {/* Start main section */}
-      <section className="main" data-animate-up="header-static" data-animate-down="header-small">
-        <section className="ow_wrap">
-          <div className="container">
-            {/* Start our work section */}
-            <section className="our_work_section">
-              <div className="row">
-                <div className="span4">
-                  <figure className="our_work_item slide-to-left">
-                    <figcaption>
-                      <h2 style={{ color: '#0d8bc5' }}>Vision</h2>
-                    </figcaption>
-                    <p>We have uncompromising nature towards the quality of our products.</p>
-                    <i className="check_icon_type">
-                      <img src="/images/home_icon_01.png" alt="" />
-                    </i>
-                    <div className="hex_elem_rounded_type_2 fade ow_icon">
-                      <span><i className="icon-eye-open"></i></span>
-                      <span className="h_el_01"></span>
-                      <span className="h_el_02"></span>
-                    </div>
-                    <div className="counting_item fade">
-                      <div className="cornice"><span></span><span></span><span></span></div>
-                      <dl className="counting_inner">
-                        <dt>12</dt>
-                        <dd>years <br /> of experience</dd>
-                      </dl>
-                      <i className="dashed_stripe"></i>
-                    </div>
-                    <span className="ow_triangle"></span>
-                  </figure>
+            {/* Content overlay */}
+            <div className="absolute inset-0 z-20 flex items-center">
+              <div className="container mx-auto px-4 md:px-6">
+                <div className="max-w-3xl flex flex-col gap-5 text-left">
+                  <span className="text-cyan-400 font-semibold tracking-widest text-xs md:text-sm uppercase border-l-4 border-cyan-400 pl-3 animate-pulse">
+                    Hex India Quality Fastening
+                  </span>
+                  <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+                    {slide.title} <br />
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-sky-400">
+                      {slide.highlight}
+                    </span>
+                  </h1>
+                  <p className="text-base md:text-lg text-slate-300 max-w-xl">
+                    {slide.desc}
+                  </p>
+                  <div className="flex items-center gap-4 mt-2">
+                    <Link to="/about-us" className="rounded-full bg-cyan-600 px-8 py-3.5 text-sm font-semibold text-white shadow-lg hover:bg-cyan-500 hover:scale-105 active:scale-95 transition duration-300">
+                      Learn More
+                    </Link>
+                    <Link to="/contact" className="rounded-full border border-slate-700 bg-slate-900/50 backdrop-blur-sm px-8 py-3.5 text-sm font-semibold text-white hover:bg-slate-800 hover:scale-105 active:scale-95 transition duration-300">
+                      Enquire Now
+                    </Link>
+                  </div>
                 </div>
-                <div className="span4">
-                  <figure className="our_work_item">
-                    <figcaption>
-                      <h2 style={{ color: '#0d8bc5' }}>Mission</h2>
-                    </figcaption>
-                    <p>Maintain the relationship with the clients by providing excellent services.</p>
-                    <i className="check_icon_type">
-                      <img src="/images/home_icon_02.png" alt="" />
-                    </i>
-                    <div className="hex_elem_rounded_type_2 ow_icon">
-                      <span><i className="icon-fighter-jet"></i></span>
-                      <span className="h_el_01"></span>
-                      <span className="h_el_02"></span>
-                    </div>
-                    <div className="counting_item fade">
-                      <div className="cornice"><span></span><span></span><span></span></div>
-                      <dl className="counting_inner">
-                        <dt>250<span style={{ fontSize: '32px' }}>+</span></dt>
-                        <dd>happy <br />clients !</dd>
-                      </dl>
-                      <i className="dashed_stripe"></i>
-                    </div>
-                    <span className="ow_triangle"></span>
-                  </figure>
-                </div>
-                <div className="span4">
-                  <figure className="our_work_item slide-to-right">
-                    <figcaption>
-                      <h2 style={{ color: '#0d8bc5' }}>High Quality</h2>
-                    </figcaption>
-                    <p>We focus on continual improvement towards customer satisfaction.</p>
-                    <i className="check_icon_type">
-                      <img src="/images/home_icon_03.png" alt="" />
-                    </i>
-                    <div className="hex_elem_rounded_type_2 fade ow_icon">
-                      <span><i className="icon-ok"></i></span>
-                      <span className="h_el_01"></span>
-                      <span className="h_el_02"></span>
-                    </div>
-                    <span className="ow_triangle"></span>
-                  </figure>
-                </div>
-              </div>
-            </section>
-            {/* End our work section */}
-          </div>
-        </section>
-
-        <section className="home_blog our_work_section">
-          <article className="style_01 parallax article_parallax" style={{ backgroundPosition: '50% 4px' }}>
-            <div className="container">
-              {/* Start image */}
-              <div className="colorbox_container f_left">
-                <img src="/images/home_blog_img_01.jpg" alt="" />
-              </div>
-              {/* Start post info */}
-              <div className="post_info">
-                <h2>Company Overview</h2>
-              </div>
-              {/* Start post content */}
-              <p style={{ textAlign: 'justify' }}>
-                Hex India Fasteners are one of the prominent Exporter, Manufacturer & Stockist of Stainless Steel, Inconel, Monel, Hastelloy, Titanium, Nickel & Nickel alloys, Copper & Copper alloys, Carbon Steel, Alloy Steel, Duplex & Super Duplex Stainless Steel and all types of other steel. We are engaged in manufacturing & exporting of various types of industrial raw material like Fasteners and other all types of raw materials in the above mentioned ferrous and non-ferrous metals. <br />
-                We are a professionally managed company started by a team of dynamic young entrepreneurs. We are in the business of manufacturing & exporting of all types of industrial products like fasteners that are used in various core industries.
-              </p>
-              {/* End post content */}
-              <hr className="divider_type_02" />
-              {/* Start links */}
-              <div className="clearfix post_tags_container">
-                <Link to="/about-us" className="button_style_05 f_right">Read More</Link>
-              </div>
-            </div>
-          </article>
-        </section>
-
-        <div className="container t_align_center grey_text_color">
-          <h2 style={{ color: '#0d8bc5' }}>Recent Products</h2>
-        </div>
-
-        {/* Start recent products carousel */}
-        <section className="rp_wrap relative">
-          <ul className="recent_projects">
-            <li data-type="video-item">
-              <figure>
-                <img src="/images/rp_img_11.png" alt="" />
-                <figcaption>
-                  <h5>Bolts</h5>
-                  <hr />
-                  <a className="go_to_photo" href="/images/bolts-nuts.jpg" data-rel="prettyPhoto[recentProjects]">
-                    <span className="active_icon"></span>
-                    <span className="colorscheme_icon"></span>
-                  </a>
-                  <Link className="go_to_single not_animate" to="/products/bolts">
-                    <span className="active_icon"></span>
-                    <span className="colorscheme_icon"></span>
-                  </Link>
-                </figcaption>
-              </figure>
-            </li>
-            <li data-type="photo-item">
-              <figure>
-                <img src="/images/rp_img_03.png" alt="" />
-                <figcaption>
-                  <h5>Screws</h5>
-                  <hr />
-                  <a className="go_to_photo" href="/images/screw.png" data-rel="prettyPhoto[recentProjects]">
-                    <span className="active_icon"></span>
-                    <span className="colorscheme_icon"></span>
-                  </a>
-                  <Link className="go_to_single not_animate" to="/products/screw">
-                    <span className="active_icon"></span>
-                    <span className="colorscheme_icon"></span>
-                  </Link>
-                </figcaption>
-              </figure>
-            </li>
-            <li>
-              <figure>
-                <img src="/images/rp_img_02.png" alt="" />
-                <figcaption>
-                  <h5>Stud Bolts</h5>
-                  <hr />
-                  <a className="go_to_photo" href="/images/stud-bolts.jpg" data-rel="prettyPhoto[recentProjects]">
-                    <span className="active_icon"></span>
-                    <span className="colorscheme_icon"></span>
-                  </a>
-                  <Link className="go_to_single not_animate" to="/products/stud-bolts">
-                    <span className="active_icon"></span>
-                    <span className="colorscheme_icon"></span>
-                  </Link>
-                </figcaption>
-              </figure>
-            </li>
-            <li>
-              <figure>
-                <img src="/images/rp_img_04.png" alt="" />
-                <figcaption>
-                  <h5>Nuts</h5>
-                  <hr />
-                  <a className="go_to_photo" href="/images/nuts.jpg" data-rel="prettyPhoto[recentProjects]">
-                    <span className="active_icon"></span>
-                    <span className="colorscheme_icon"></span>
-                  </a>
-                  <Link className="go_to_single not_animate" to="/products/nuts">
-                    <span className="active_icon"></span>
-                    <span className="colorscheme_icon"></span>
-                  </Link>
-                </figcaption>
-              </figure>
-            </li>
-            <li>
-              <figure>
-                <img src="/images/rp_img_05.png" alt="" />
-                <figcaption>
-                  <h5>Washers</h5>
-                  <hr />
-                  <a className="go_to_photo" href="/images/washers.jpg" data-rel="prettyPhoto[recentProjects]">
-                    <span className="active_icon"></span>
-                    <span className="colorscheme_icon"></span>
-                  </a>
-                  <Link className="go_to_single not_animate" to="/products/washers">
-                    <span className="active_icon"></span>
-                    <span className="colorscheme_icon"></span>
-                  </Link>
-                </figcaption>
-              </figure>
-            </li>
-            <li>
-              <figure>
-                <img src="/images/rp_img_01.png" alt="" />
-                <figcaption>
-                  <h5>Accessories</h5>
-                  <hr />
-                  <a className="go_to_photo" href="/images/accesories.jpg" data-rel="prettyPhoto[recentProjects]">
-                    <span className="active_icon"></span>
-                    <span className="colorscheme_icon"></span>
-                  </a>
-                  <Link className="go_to_single not_animate" to="/products/accessories">
-                    <span className="active_icon"></span>
-                    <span className="colorscheme_icon"></span>
-                  </Link>
-                </figcaption>
-              </figure>
-            </li>
-          </ul>
-        </section>
-        {/* End recent products carousel */}
-
-        {/* Start customer reviews section */}
-        <section className="customer_reviews">
-          <div className="container">
-            <div className="heading_container_type_02 fade-to-bottom">
-              <img className="left_arrow" src="/images/home_icon_12.png" alt="" />
-              <h2 style={{ color: '#0d8bc5' }}>What Our Customers Say About Us</h2>
-              <img className="right_arrow" src="/images/home_icon_13.png" alt="" />
-            </div>
-            <div className="row">
-              <div className="span6">
-                <figure className="clearfix customer_r fade-to-right">
-                  <div className="hexagon_container f_left">
-                    <canvas className="hexagon" width="200" height="200"></canvas>
-                    <img src="/images/home_img_03.jpg" alt="" />
-                  </div>
-                  <div className="customer_comment">
-                    <h6><span className="bold">John Doe</span></h6>
-                    <p style={{ textAlign: 'justify' }}>
-                      The staff were extremely helpful even on ends of the week and had an awesome understanding surveying any issues, dealing with the full procedure in a convenient way.
-                    </p>
-                  </div>
-                </figure>
-              </div>
-              <div className="span6">
-                <figure className="clearfix t_align_right customer_r fade-to-left">
-                  <div className="hexagon_container f_right">
-                    <canvas className="hexagon" width="200" height="200"></canvas>
-                    <img src="/images/home_img_03.jpg" alt="" />
-                  </div>
-                  <div className="customer_comment">
-                    <h6><span className="bold">Henry Smith</span></h6>
-                    <p style={{ textAlign: 'justify' }}>
-                      The team were exceptionally educated and acting rapidly. I would profoundly suggest utilizing their services.
-                    </p>
-                  </div>
-                </figure>
               </div>
             </div>
           </div>
-        </section>
-        {/* End customer reviews section */}
-
-        {/* Start register banner */}
-        <section className="register_container type1 parallax" style={{ backgroundPosition: '50% 180px', textAlign: 'center' }}>
-          <div className="container">
-            <h2 className="slog">Providing Precision Build Fastening Solution For Various Industrial Platforms.</h2>
-            <div className="inline skew-to-left skew-to-left-finished">
-              <Link className="button_style_01 m_top_20" to="/about-us" style={{ color: 'rgb(13, 139, 197)' }}>Read More</Link>
-            </div>
-          </div>
-        </section>
-        {/* End register banner */}
+        ))}
       </section>
-      {/* End main section */}
+
+      {/* Brand Values (Vision, Mission, Quality) */}
+      <section className="py-20 bg-slate-50 overflow-hidden">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            {/* Vision Card */}
+            <ScrollReveal delay={0}>
+              <div className="group rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 hover:border-cyan-500/20">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 border border-cyan-100 text-[#0d8bc5] mb-6 group-hover:bg-[#0d8bc5] group-hover:text-white group-hover:rotate-6 transition duration-300">
+                  <i className="bi bi-eye text-xl"></i>
+                </div>
+                <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-[#0d8bc5] transition">Our Vision</h3>
+                <p className="text-slate-500 text-sm leading-relaxed">
+                  To serve quality critical environments across global markets with an uncompromising stance on testing, product certification, and material integrity.
+                </p>
+              </div>
+            </ScrollReveal>
+
+            {/* Mission Card */}
+            <ScrollReveal delay={150}>
+              <div className="group rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 hover:border-cyan-500/20">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 border border-cyan-100 text-[#0d8bc5] mb-6 group-hover:bg-[#0d8bc5] group-hover:text-white group-hover:rotate-6 transition duration-300">
+                  <i className="bi bi-send text-xl"></i>
+                </div>
+                <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-[#0d8bc5] transition">Our Mission</h3>
+                <p className="text-slate-500 text-sm leading-relaxed">
+                  Build and maintain robust customer partnerships through reliable lead times, absolute compliance, and advanced industrial material capabilities.
+                </p>
+              </div>
+            </ScrollReveal>
+
+            {/* Quality Card */}
+            <ScrollReveal delay={300}>
+              <div className="group rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 hover:border-cyan-500/20">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 border border-cyan-100 text-[#0d8bc5] mb-6 group-hover:bg-[#0d8bc5] group-hover:text-white group-hover:rotate-6 transition duration-300">
+                  <i className="bi bi-patch-check text-xl"></i>
+                </div>
+                <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-[#0d8bc5] transition">High Quality</h3>
+                <p className="text-slate-500 text-sm leading-relaxed">
+                  Deploying advanced QA methodologies, physical properties evaluation, and certification traceability from raw materials to final packaging.
+                </p>
+              </div>
+            </ScrollReveal>
+
+          </div>
+        </div>
+      </section>
+
+      {/* Overview Block */}
+      <section className="py-20 bg-white border-y border-slate-100 overflow-hidden">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            
+            <ScrollReveal>
+              <div className="flex flex-col gap-6">
+                <span className="text-[#0d8bc5] font-semibold tracking-wider text-xs md:text-sm uppercase border-l-4 border-[#0d8bc5] pl-3">
+                  Company Overview
+                </span>
+                <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight">
+                  Engineering Precision Built <br />
+                  Fastening Solutions
+                </h2>
+                <p className="text-slate-600 text-sm md:text-base leading-relaxed text-justify">
+                  Hex India Fasteners are one of the prominent Exporters, Manufacturers & Stockists of Stainless Steel, Inconel, Monel, Hastelloy, Titanium, Nickel, Copper alloys, Carbon Steel, Alloy Steel, and Duplex Steel products. We specialized in manufacturing standard and custom fasteners designed for high-tensile strength and extreme operating circumstances.
+                </p>
+                <p className="text-slate-600 text-sm md:text-base leading-relaxed text-justify">
+                  Managed by experienced industry leaders, our company establishes absolute reliability by housing extensive inventories, enabling short dispatch times for global project shipments.
+                </p>
+                <div className="mt-2">
+                  <Link to="/about-us" className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#0d8bc5] transition">
+                    Read Profile <i className="bi bi-arrow-right"></i>
+                  </Link>
+                </div>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delay={150}>
+              <div className="relative rounded-2xl overflow-hidden border border-slate-200 shadow-md group">
+                <div className="absolute inset-0 bg-[#0d8bc5]/10 opacity-0 group-hover:opacity-100 transition duration-300 z-10"></div>
+                <img src="/images/home_blog_img_01.jpg" alt="Overview" className="w-full h-[400px] object-cover group-hover:scale-105 transition-transform duration-500" />
+              </div>
+            </ScrollReveal>
+
+          </div>
+        </div>
+      </section>
+
+      {/* Recent Products Showcase */}
+      <section className="py-20 bg-slate-50 overflow-hidden">
+        <div className="container mx-auto px-4 md:px-6">
+          
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-16 flex flex-col gap-3">
+              <span className="text-[#0d8bc5] font-semibold tracking-wider text-xs md:text-sm uppercase">
+                Our Products
+              </span>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">
+                High Integrity Fasteners
+              </h2>
+              <p className="text-slate-500 text-sm">
+                Explore our core product ranges manufactured to rigid ASME, DIN, SAE, and ISO specifications.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              { name: 'Bolts', image: '/images/rp_img_11.png', link: '/products/bolts', desc: 'Hexagon bolts, structural bolts, eye bolts, and U-bolts.' },
+              { name: 'Screws', image: '/images/rp_img_03.png', link: '/products/screw', desc: 'Machine screws, self-tapping screws, and socket cap screws.' },
+              { name: 'Stud Bolts', image: '/images/rp_img_02.png', link: '/products/stud-bolts', desc: 'Fully threaded studs, double-end studs, and engineering studs.' },
+              { name: 'Nuts', image: '/images/rp_img_04.png', link: '/products/nuts', desc: 'Hex nuts, heavy hex nuts, nylon lock nuts, and dome nuts.' },
+              { name: 'Washers', image: '/images/rp_img_05.png', link: '/products/washers', desc: 'Plain washers, spring lock washers, and heavy-duty flat washers.' },
+              { name: 'Accessories', image: '/images/rp_img_01.png', link: '/products/accessories', desc: 'Threaded rods, pins, keys, and custom industrial hardware.' }
+            ].map((prod, idx) => (
+              <ScrollReveal key={idx} delay={(idx % 3) * 150}>
+                <div className="group relative rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-[#0d8bc5]/30 transition-all duration-300">
+                  <div className="w-full h-44 rounded-xl bg-slate-50 flex items-center justify-center p-4 mb-5 border border-slate-100 overflow-hidden relative">
+                    <div className="absolute inset-0 bg-[#0d8bc5]/5 opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                    <img src={prod.image} alt={prod.name} className="h-full w-auto object-contain group-hover:scale-110 transition-transform duration-300" />
+                  </div>
+                  <h4 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-[#0d8bc5] transition">{prod.name}</h4>
+                  <p className="text-slate-500 text-xs leading-relaxed mb-4">{prod.desc}</p>
+                  <Link to={prod.link} className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0d8bc5] hover:text-[#0b7bb0] transition">
+                    View Catalog <i className="bi bi-chevron-right text-xs"></i>
+                  </Link>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Customer Comments */}
+      <section className="py-20 bg-white overflow-hidden">
+        <div className="container mx-auto px-4 md:px-6">
+          
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-16 flex flex-col gap-3">
+              <span className="text-[#0d8bc5] font-semibold tracking-wider text-xs md:text-sm uppercase">
+                Client Feedback
+              </span>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">
+                Trusted by Engineering Teams
+              </h2>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <ScrollReveal delay={0}>
+              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-8 relative flex flex-col gap-4 hover:shadow-md transition duration-300">
+                <i className="bi bi-quote text-4xl text-[#0d8bc5]/10 absolute top-6 right-8"></i>
+                <p className="text-slate-600 text-sm leading-relaxed italic text-justify">
+                  "The engineering and support staff were extremely prompt and helpful. They handled our custom stud bolt material specifications and delivery requirements with absolute precision. High integrity and compliance."
+                </p>
+                <div className="flex items-center gap-3 mt-2 border-t border-slate-200/80 pt-4">
+                  <div className="h-10 w-10 rounded-full bg-slate-200 flex items-center justify-center text-slate-700 font-bold text-sm">
+                    JD
+                  </div>
+                  <div>
+                    <h6 className="font-bold text-slate-900 text-sm">John Doe</h6>
+                    <span className="text-slate-500 text-xs">Procurement Engineer, Heavy Industry Group</span>
+                  </div>
+                </div>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delay={150}>
+              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-8 relative flex flex-col gap-4 hover:shadow-md transition duration-300">
+                <i className="bi bi-quote text-4xl text-[#0d8bc5]/10 absolute top-6 right-8"></i>
+                <p className="text-slate-600 text-sm leading-relaxed italic text-justify">
+                  "We highly recommend Hex India for critical alloy fasteners. Their certifications are accurate and fully traceable, ensuring zero friction in our QA audits. Reliable lead times."
+                </p>
+                <div className="flex items-center gap-3 mt-2 border-t border-slate-200/80 pt-4">
+                  <div className="h-10 w-10 rounded-full bg-slate-200 flex items-center justify-center text-slate-700 font-bold text-sm">
+                    HS
+                  </div>
+                  <div>
+                    <h6 className="font-bold text-slate-900 text-sm">Henry Smith</h6>
+                    <span className="text-slate-500 text-xs">Operations Director, Global Energy Solutions</span>
+                  </div>
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Register Banner CTA */}
+      <section className="relative py-20 bg-[#0d8bc5] overflow-hidden">
+        <ScrollReveal>
+          <div className="container mx-auto px-4 md:px-6 relative z-20 text-center flex flex-col items-center gap-6">
+            <h2 className="text-2xl md:text-4xl font-extrabold text-white max-w-3xl leading-tight">
+              Providing Precision Built Fastening Solutions For Global Industrial Infrastructures
+            </h2>
+            <p className="text-white/95 text-sm max-w-lg">
+              Connect with our technical team today to submit custom drawings, discuss grades, or get immediate quotations.
+            </p>
+            <div className="mt-2">
+              <Link to="/contact" className="rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-[#0d8bc5] shadow-lg hover:bg-slate-50 hover:scale-105 active:scale-95 transition duration-300">
+                Submit Inquiry
+              </Link>
+            </div>
+          </div>
+        </ScrollReveal>
+      </section>
     </>
   );
 }

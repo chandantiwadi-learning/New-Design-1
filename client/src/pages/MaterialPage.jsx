@@ -10,20 +10,16 @@ export default function MaterialPage() {
 
   if (!material) {
     return (
-      <section className="main secondary_page">
-        <div className="title_container t_align_center type_3">
-          <div className="container">
-            <h1 style={{ color: '#fff' }}>Material Not Found</h1>
-          </div>
-        </div>
-        <div className="container" style={{ padding: '50px 0' }}>
-          <p>Sorry, the requested material page does not exist. <Link to="/">Return to Homepage</Link></p>
+      <section className="py-20 text-center">
+        <div className="container mx-auto px-4">
+          <h1 className="text-3xl font-bold mb-4">Material Not Found</h1>
+          <p className="text-slate-500 mb-6">Sorry, the requested material specification page does not exist.</p>
+          <Link to="/" className="text-cyan-600 font-semibold hover:underline">Return to Homepage</Link>
         </div>
       </section>
     );
   }
 
-  // Generate dynamic side links for all other materials
   const sideMaterials = Object.keys(materialsData).map(key => ({
     slug: key,
     name: materialsData[key].mainH1 || key.replace('-', ' ')
@@ -36,108 +32,111 @@ export default function MaterialPage() {
         <meta name="description" content={material.paragraphs?.[0] || `Premium quality ${material.mainH1} manufacturers and exporters in India.`} />
       </Helmet>
 
-      <section className="main secondary_page">
-        {/* Start title container */}
-        <div className="title_container type_3 t_align_center">
-          <div className="container">
-            <ul className="path_list clearfix">
-              <li>Home</li>
-              {material.breadcrumbs && material.breadcrumbs.map((bc, index) => (
-                <li key={index}>
-                  <i></i>{bc}
-                </li>
-              ))}
-            </ul>
-            <h1 style={{ color: '#fff', fontSize: '3em' }}>{material.mainH1}</h1>
-          </div>
+      {/* Header Banner */}
+      <section className="relative py-20 bg-slate-900 overflow-hidden">
+        <div className="absolute inset-0 bg-slate-950/60 z-10"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-cyan-900/30 via-slate-950/10 to-slate-950 z-0"></div>
+        <div className="container mx-auto px-4 md:px-6 relative z-20 text-center flex flex-col items-center gap-3">
+          <ul className="flex items-center gap-2 text-xs md:text-sm text-slate-400 font-medium">
+            <li><Link to="/" className="hover:text-cyan-400 transition">Home</Link></li>
+            <li className="text-slate-600">/</li>
+            <li className="text-slate-400">Material</li>
+            <li className="text-slate-600">/</li>
+            <li className="text-cyan-400">{material.mainH1}</li>
+          </ul>
+          <h1 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight mt-2">
+            {material.mainH1}
+          </h1>
         </div>
+      </section>
 
-        <section className="page_padding grey_text_color">
-          <div className="container">
-            <div className="row">
-              <main className="span9">
-                <h2 className="content_items_title m_top_10" style={{ color: '#0d8bc5' }}>{material.mainH1}</h2>
-                <div className="row">
-                  <div className="span3">
-                    <div className="hexagon_container">
-                      <img src={material.image.startsWith('/') ? material.image : `/${material.image}`} alt={material.mainH1} />
-                      <canvas width="200" height="200"></canvas>
+      {/* Main Content & Sidebar Grid */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            
+            {/* Left Main Content */}
+            <main className="lg:col-span-8 flex flex-col gap-8">
+              <div>
+                <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 mb-6 border-l-4 border-cyan-500 pl-4 uppercase tracking-wide">
+                  Product Overview
+                </h2>
+                
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                  {material.image && (
+                    <div className="md:col-span-4 relative rounded-2xl overflow-hidden border border-slate-200 shadow-md">
+                      <img 
+                        src={material.image.startsWith('/') ? material.image : `/${material.image}`} 
+                        alt={material.mainH1} 
+                        className="w-full h-auto object-cover"
+                      />
                     </div>
-                  </div>
-                  <div className="span9">
-                    {material.paragraphs && material.paragraphs.map((para, index) => (
-                      <p key={index} style={{ textAlign: 'justify', marginBottom: '15px' }}>
+                  )}
+                  <div className={material.image ? 'md:col-span-8 flex flex-col gap-4' : 'w-full flex flex-col gap-4'}>
+                    {material.paragraphs && material.paragraphs.map((para, idx) => (
+                      <p key={idx} className="text-slate-600 text-sm md:text-base leading-relaxed text-justify">
                         {para}
                       </p>
                     ))}
                   </div>
                 </div>
-                <br />
+              </div>
 
-                {material.lists && material.lists.map((list, index) => (
-                  <div key={index} style={{ marginBottom: '30px' }}>
-                    <h4 style={{ color: '#0d8bc5', margin: '20px 0 10px', fontSize: '18px' }}>{list.heading}</h4>
-                    <div className="row">
-                      {/* Split items into columns for standard spacing layout */}
-                      <div className="span6">
-                        <ul className="list_style_05 m_top_10">
-                          {list.items && list.items.slice(0, Math.ceil(list.items.length / 2)).map((item, idx) => (
-                            <li key={idx}>
-                              <div className="hex_elem_rounded"><span className="icon-angle-right"></span></div>
-                              {item.href === '#' || item.href.startsWith('http') ? (
-                                <a href={item.href}>{item.name}</a>
-                              ) : (
-                                <Link to={item.href}>{item.name}</Link>
-                              )}
-                            </li>
-                          ))}
-                        </ul>
+              {/* Lists (Grades / Applications / Types) */}
+              {material.lists && material.lists.map((list, listIdx) => (
+                <div key={listIdx} className="border-t border-slate-100 pt-8">
+                  <h4 className="text-lg font-bold text-slate-900 mb-5 border-l-4 border-cyan-500 pl-3">
+                    {list.heading}
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {list.items && list.items.map((item, itemIdx) => (
+                      <div 
+                        key={itemIdx} 
+                        className="flex items-center gap-3 p-4 bg-slate-50 border border-slate-100 rounded-xl hover:border-cyan-500/20 hover:bg-white transition duration-200"
+                      >
+                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-cyan-50 text-cyan-600 text-sm">
+                          <i className="bi bi-chevron-right"></i>
+                        </div>
+                        {item.href === '#' || item.href.startsWith('http') ? (
+                          <a href={item.href} className="text-sm font-semibold text-slate-700 hover:text-cyan-600 transition">{item.name}</a>
+                        ) : (
+                          <Link to={item.href} className="text-sm font-semibold text-slate-700 hover:text-cyan-600 transition">{item.name}</Link>
+                        )}
                       </div>
-                      <div className="span6">
-                        <ul className="list_style_05 m_top_10">
-                          {list.items && list.items.slice(Math.ceil(list.items.length / 2)).map((item, idx) => (
-                            <li key={idx}>
-                              <div className="hex_elem_rounded"><span className="icon-angle-right"></span></div>
-                              {item.href === '#' || item.href.startsWith('http') ? (
-                                <a href={item.href}>{item.name}</a>
-                              ) : (
-                                <Link to={item.href}>{item.name}</Link>
-                              )}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </main>
-
-              {/* Start right sidebar */}
-              <aside className="span3">
-                {/* Categories Widget */}
-                <figure className="widget">
-                  <figcaption>
-                    <h4>Material</h4>
-                  </figcaption>
-                  <ul className="categories_list">
-                    {sideMaterials.map((item, idx) => (
-                      <li key={idx} className={item.slug === slug ? 'active-sidebar-item' : ''}>
-                        <Link to={`/material/${item.slug}`}>
-                          <span className="icon-angle-right"></span>
-                          {item.name}
-                        </Link>
-                      </li>
                     ))}
-                  </ul>
-                </figure>
+                  </div>
+                </div>
+              ))}
+            </main>
 
-                {/* Sidebar Contact Form */}
-                <SidebarContactForm />
-              </aside>
-              {/* End right sidebar */}
-            </div>
+            {/* Right Sidebar */}
+            <aside className="lg:col-span-4 flex flex-col gap-8">
+              {/* Materials Widget */}
+              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <h4 className="text-slate-900 text-lg font-bold border-l-4 border-cyan-500 pl-3 mb-5 uppercase tracking-wide">
+                  Material Catalog
+                </h4>
+                <ul className="flex flex-col gap-1.5 text-sm">
+                  {sideMaterials.map((item, idx) => (
+                    <li key={idx}>
+                      <Link 
+                        to={`/material/${item.slug}`} 
+                        className={`flex items-center gap-2 rounded-xl px-4 py-3 font-semibold transition ${item.slug === slug ? 'bg-cyan-50 text-cyan-700 border-l-4 border-cyan-500' : 'text-slate-600 hover:bg-slate-50 hover:text-cyan-600'}`}
+                      >
+                        <i className="bi bi-circle-fill text-[6px] text-cyan-500"></i>
+                        {item.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Sidebar Form */}
+              <SidebarContactForm />
+            </aside>
+
           </div>
-        </section>
+        </div>
       </section>
     </>
   );
