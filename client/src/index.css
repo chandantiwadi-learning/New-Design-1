@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Responsive Typography Overrides for Mobile & Tablet Display Compatibility */
+@media (max-width: 1024px) {
+  body {
+    font-size: 15px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 13.5px !important;
+  }
+  h1 {
+    font-size: 2.2em !important;
+  }
+  h2 {
+    font-size: 1.8em !important;
+  }
+  h3 {
+    font-size: 1.5em !important;
+  }
+  h4 {
+    font-size: 1.25em !important;
+  }
+  p {
+    line-height: 1.45 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 12.5px !important;
+  }
+  h1 {
+    font-size: 1.8em !important;
+  }
+  h2 {
+    font-size: 1.5em !important;
+  }
+  h3 {
+    font-size: 1.3em !important;
+  }
+  h4 {
+    font-size: 1.1em !important;
+  }
+  
+  /* Make maps and blocks fit on very small screens */
+  iframe {
+    height: 250px !important;
+  }
+}

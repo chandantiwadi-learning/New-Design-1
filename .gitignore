@@ -1,0 +1,23 @@
+# Node Modules
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Production builds
+client/dist/
+
+# Environment Variables
+.env
+.env.local
+.env.production
+.env.development
+
+# Log Files
+*.log
+server/logs/
+
+# Editor & System Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
