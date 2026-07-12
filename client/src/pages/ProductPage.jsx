@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { productsData } from '../data/productsData';
 import SidebarContactForm from '../components/SidebarContactForm';
+import SubPageHeader from '../components/SubPageHeader';
 
 export default function ProductPage() {
   const { slug } = useParams();
@@ -33,22 +34,14 @@ export default function ProductPage() {
       </Helmet>
 
       {/* Header Banner */}
-      <section className="relative py-20 bg-slate-900 overflow-hidden">
-        <div className="absolute inset-0 bg-slate-950/60 z-10"></div>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-cyan-900/30 via-slate-950/10 to-slate-950 z-0"></div>
-        <div className="container mx-auto px-4 md:px-6 relative z-20 text-center flex flex-col items-center gap-3">
-          <ul className="flex items-center gap-2 text-xs md:text-sm text-slate-400 font-medium">
-            <li><Link to="/" className="hover:text-cyan-400 transition">Home</Link></li>
-            <li className="text-slate-600">/</li>
-            <li className="text-slate-400">Products</li>
-            <li className="text-slate-600">/</li>
-            <li className="text-cyan-400">{product.mainH1}</li>
-          </ul>
-          <h1 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight mt-2">
-            {product.mainH1}
-          </h1>
-        </div>
-      </section>
+      <SubPageHeader 
+        title={product.mainH1} 
+        breadcrumbs={[
+          { label: 'Home', link: '/' },
+          { label: 'Products', link: '/' },
+          { label: product.mainH1 }
+        ]} 
+      />
 
       {/* Main Content & Sidebar Grid */}
       <section className="py-20 bg-white">
@@ -80,6 +73,19 @@ export default function ProductPage() {
                     ))}
                   </div>
                 </div>
+              </div>
+
+              {/* Inline B2B RFP Quote Box */}
+              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 flex flex-col sm:flex-row items-center justify-between gap-6 border-l-4 border-l-[#0d8bc5]">
+                <div className="flex-1">
+                  <h4 className="font-bold text-slate-900 text-base mb-1">Request Technical Pricing Quote</h4>
+                  <p className="text-slate-600 text-xs leading-relaxed">
+                    Need custom sizes, thread specs, or volume pricing for <strong>{product.mainH1}</strong>? Connect with our engineers today for a detailed B2B RFP quote response in under 24 hours.
+                  </p>
+                </div>
+                <Link to="/contact" className="rounded-xl bg-[#0d8bc5] text-white px-5 py-3 text-xs font-bold whitespace-nowrap hover:bg-[#0b7bb0] transition duration-200 shrink-0 shadow-sm">
+                  Request B2B Quote
+                </Link>
               </div>
 
               {/* Lists (Types / Dimension standards) */}

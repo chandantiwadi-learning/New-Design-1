@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ScrollReveal from '../components/ScrollReveal';
+import SubPageHeader from '../components/SubPageHeader';
 
 const clientLogos = [
   '/images/our_client_logo_01.png',
@@ -24,20 +25,13 @@ export default function AboutUs() {
       </Helmet>
 
       {/* Header Banner */}
-      <section className="relative py-20 bg-slate-900 overflow-hidden">
-        <div className="absolute inset-0 bg-slate-950/60 z-10"></div>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-cyan-900/30 via-slate-950/10 to-slate-950 z-0"></div>
-        <div className="container mx-auto px-4 md:px-6 relative z-20 text-center flex flex-col items-center gap-3">
-          <ul className="flex items-center gap-2 text-xs md:text-sm text-slate-400 font-medium">
-            <li><Link to="/" className="hover:text-cyan-400 transition">Home</Link></li>
-            <li className="text-slate-600">/</li>
-            <li className="text-cyan-400">About Us</li>
-          </ul>
-          <h1 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight mt-2">
-            About Company
-          </h1>
-        </div>
-      </section>
+      <SubPageHeader 
+        title="About Company" 
+        breadcrumbs={[
+          { label: 'Home', link: '/' },
+          { label: 'About Us' }
+        ]} 
+      />
 
       {/* Profile Details */}
       <section className="py-20 bg-white overflow-hidden">

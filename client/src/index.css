@@ -84,6 +84,9 @@
 .active-tab .hex_elem_rounded,
 .active-tab .hex_elem_rounded::before,
 .active-tab .hex_elem_rounded::after,
+.group:hover .hex_elem_rounded,
+.group:hover .hex_elem_rounded::before,
+.group:hover .hex_elem_rounded::after,
 li:hover .hex_elem_rounded,
 li:hover .hex_elem_rounded::before,
 li:hover .hex_elem_rounded::after {
@@ -92,6 +95,7 @@ li:hover .hex_elem_rounded::after {
 }
 
 .active-tab .hex_elem_rounded > i,
+.group:hover .hex_elem_rounded > i,
 li:hover .hex_elem_rounded > i {
   color: #ffffff !important;
 }
@@ -102,5 +106,104 @@ li:hover .hex_elem_rounded > i {
 }
 
 .premium-card {
-  @apply relative overflow-hidden rounded-2xl bg-white border border-slate-200 p-6 shadow-sm transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:border-cyan-500/20;
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 1.5rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.premium-card:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px);
+  border-color: rgba(13, 139, 197, 0.3);
+}
+
+/* 3D Hardware Accelerated Card Tilt Effect */
+.tilt-card-3d {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.5s ease;
+  will-change: transform;
+}
+
+.tilt-card-3d:hover {
+  transform: rotateY(7deg) rotateX(3deg) translateY(-6px);
+  box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.12), 0 10px 15px -5px rgba(13, 139, 197, 0.15);
+}
+
+/* 3D Floating graphic element keyframes */
+@keyframes float-3d {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+.animate-float-3d {
+  animation: float-3d 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Premium Corporate Shine button effect */
+.glow-button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glow-button::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 30%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(30deg);
+  transition: all 0.6s ease;
+  opacity: 0;
+}
+
+.glow-button:hover::after {
+  left: 140%;
+  opacity: 1;
+}
+
+.glow-button:hover {
+  box-shadow: 0 10px 25px -5px rgba(13, 139, 197, 0.4);
+  transform: translateY(-1.5px);
+}
+
+/* Floating B2B button pulse animation */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(13, 139, 197, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(13, 139, 197, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(13, 139, 197, 0);
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s infinite;
 }

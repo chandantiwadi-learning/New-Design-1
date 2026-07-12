@@ -5,19 +5,19 @@ import ScrollReveal from '../components/ScrollReveal';
 
 const slides = [
   {
-    image: '/images/slider2.jpg',
+    image: '/images/slider2.webp',
     title: 'The Right Supplier For',
     highlight: 'Your Applications',
     desc: 'Providing high-integrity fastening solutions to critical core industries worldwide.'
   },
   {
-    image: '/images/slider1.jpg',
+    image: '/images/slider1.webp',
     title: 'Delivering Excellence in',
     highlight: 'Stainless & High-Nickel Alloys',
     desc: 'Meeting the extreme demands of quality-critical and harsh operating environments.'
   },
   {
-    image: '/images/slider3.jpg',
+    image: '/images/slider3.webp',
     title: 'Precision Engineered',
     highlight: 'Industrial Fasteners',
     desc: 'Exporters, Manufacturers & Stockists of bolts, nuts, studs, screws, and washers.'
@@ -42,7 +42,7 @@ export default function Home() {
       </Helmet>
 
       {/* Hero Banner Section */}
-      <section className="relative w-full h-[600px] overflow-hidden bg-slate-950">
+      <section className="relative w-full h-[400px] sm:h-[500px] md:h-[600px] overflow-hidden bg-slate-950">
         {slides.map((slide, idx) => (
           <div 
             key={idx}
@@ -87,6 +87,42 @@ export default function Home() {
         ))}
       </section>
 
+      {/* Trust Badges Strip (B2B Requirement) */}
+      <section className="bg-white border-b border-slate-200 py-6">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div className="flex flex-col items-center gap-2 p-2 border-r border-slate-100 last:border-0">
+              <i className="bi bi-shield-check text-[#0d8bc5] text-3xl"></i>
+              <div>
+                <h5 className="font-bold text-slate-800 text-sm">ISO 9001:2015</h5>
+                <span className="text-slate-400 text-xs font-semibold uppercase">Certified Facility</span>
+              </div>
+            </div>
+            <div className="flex flex-col items-center gap-2 p-2 border-r border-slate-100 last:border-0">
+              <i className="bi bi-clipboard-check text-[#0d8bc5] text-3xl"></i>
+              <div>
+                <h5 className="font-bold text-slate-800 text-sm">EN 10204 3.1</h5>
+                <span className="text-slate-400 text-xs font-semibold uppercase">Full Batch Traceability</span>
+              </div>
+            </div>
+            <div className="flex flex-col items-center gap-2 p-2 border-r border-slate-100 last:border-0">
+              <i className="bi bi-flask text-[#0d8bc5] text-3xl"></i>
+              <div>
+                <h5 className="font-bold text-slate-800 text-sm">NABL Approved Lab</h5>
+                <span className="text-slate-400 text-xs font-semibold uppercase">Rigorous Materials Tests</span>
+              </div>
+            </div>
+            <div className="flex flex-col items-center gap-2 p-2 last:border-0">
+              <i className="bi bi-globe text-[#0d8bc5] text-3xl"></i>
+              <div>
+                <h5 className="font-bold text-slate-800 text-sm">Global Distribution</h5>
+                <span className="text-slate-400 text-xs font-semibold uppercase">Direct Project Delivery</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Brand Values (Vision, Mission, Quality) */}
       <section className="py-20 bg-slate-50 overflow-hidden">
         <div className="container mx-auto px-4 md:px-6">
@@ -94,7 +130,7 @@ export default function Home() {
             
             {/* Vision Card */}
             <ScrollReveal delay={0}>
-              <div className="group rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 hover:border-cyan-500/20">
+              <div className="group rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 hover:border-[#0d8bc5]/30">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 border border-cyan-100 text-[#0d8bc5] mb-6 group-hover:bg-[#0d8bc5] group-hover:text-white group-hover:rotate-6 transition duration-300">
                   <i className="bi bi-eye text-xl"></i>
                 </div>
@@ -107,7 +143,7 @@ export default function Home() {
 
             {/* Mission Card */}
             <ScrollReveal delay={150}>
-              <div className="group rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 hover:border-cyan-500/20">
+              <div className="group rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 hover:border-[#0d8bc5]/30">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 border border-cyan-100 text-[#0d8bc5] mb-6 group-hover:bg-[#0d8bc5] group-hover:text-white group-hover:rotate-6 transition duration-300">
                   <i className="bi bi-send text-xl"></i>
                 </div>
@@ -120,7 +156,7 @@ export default function Home() {
 
             {/* Quality Card */}
             <ScrollReveal delay={300}>
-              <div className="group rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 hover:border-cyan-500/20">
+              <div className="group rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 hover:border-[#0d8bc5]/30">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 border border-cyan-100 text-[#0d8bc5] mb-6 group-hover:bg-[#0d8bc5] group-hover:text-white group-hover:rotate-6 transition duration-300">
                   <i className="bi bi-patch-check text-xl"></i>
                 </div>
@@ -136,7 +172,7 @@ export default function Home() {
       </section>
 
       {/* Overview Block */}
-      <section className="py-20 bg-white border-y border-slate-100 overflow-hidden">
+      <section className="py-20 bg-white border-b border-slate-100 overflow-hidden">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             
@@ -156,7 +192,7 @@ export default function Home() {
                   Managed by experienced industry leaders, our company establishes absolute reliability by housing extensive inventories, enabling short dispatch times for global project shipments.
                 </p>
                 <div className="mt-2">
-                  <Link to="/about-us" className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#0d8bc5] transition">
+                  <Link to="/about-us" className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#0d8bc5] transition glow-button">
                     Read Profile <i className="bi bi-arrow-right"></i>
                   </Link>
                 </div>
@@ -164,13 +200,102 @@ export default function Home() {
             </ScrollReveal>
 
             <ScrollReveal delay={150}>
-              <div className="relative rounded-2xl overflow-hidden border border-slate-200 shadow-md group">
+              <div className="relative rounded-2xl overflow-hidden border border-slate-200 shadow-md group animate-float-3d">
                 <div className="absolute inset-0 bg-[#0d8bc5]/10 opacity-0 group-hover:opacity-100 transition duration-300 z-10"></div>
                 <img src="/images/home_blog_img_01.jpg" alt="Overview" className="w-full h-[400px] object-cover group-hover:scale-105 transition-transform duration-500" />
               </div>
             </ScrollReveal>
 
           </div>
+        </div>
+      </section>
+
+      {/* Application Environments Section (Competitor Review Upgrade) */}
+      <section className="py-20 bg-slate-50 overflow-hidden border-b border-slate-100">
+        <div className="container mx-auto px-4 md:px-6">
+          
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-16 flex flex-col gap-3">
+              <span className="text-[#0d8bc5] font-semibold tracking-wider text-xs md:text-sm uppercase">
+                Application Environments
+              </span>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">
+                Fasteners By Operating Demands
+              </h2>
+              <p className="text-slate-500 text-sm">
+                B2B engineers can filter specifications by target environment limits.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { title: 'Marine & Offshore', desc: 'Duplex and Super Duplex fasteners designed to combat high saline pitting and crevice corrosion.', icon: 'bi-water', link: '/material/duplex-steel' },
+              { title: 'Chemical & Process', desc: 'Hastelloy and Inconel alloys designed for chemical processing columns handling high acid levels.', icon: 'bi-droplet-half', link: '/material/hastelloy' },
+              { title: 'High-Temperature Systems', desc: 'Stainless Steel 310 and Alloy Steels built to maintain yield strengths at elevated temperatures.', icon: 'bi-thermometer-high', link: '/material/alloy-steel' },
+              { title: 'Heavy High-Tensile Structural', desc: 'Carbon Steel Grade 8.8 and 10.9 structural bolts built for severe structural loading.', icon: 'bi-building-fill-gear', link: '/material/carbon-steel' }
+            ].map((env, idx) => (
+              <ScrollReveal key={idx} delay={idx * 100}>
+                <div className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-lg transition-all duration-300 hover:border-[#0d8bc5]/30">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-50 text-[#0d8bc5] mb-5 group-hover:bg-[#0d8bc5] group-hover:text-white transition duration-300">
+                    <i className={`bi ${env.icon} text-lg`}></i>
+                  </div>
+                  <h4 className="font-bold text-slate-900 text-base mb-2 group-hover:text-[#0d8bc5] transition">{env.title}</h4>
+                  <p className="text-slate-500 text-xs leading-relaxed mb-4">{env.desc}</p>
+                  <Link to={env.link} className="text-xs font-bold text-[#0d8bc5] hover:text-[#0b7bb0] flex items-center gap-1.5 transition">
+                    View Materials <i className="bi bi-chevron-right text-[10px]"></i>
+                  </Link>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Manufacturing Infrastructure parameters (Competitor Review Upgrade) */}
+      <section className="py-20 bg-white overflow-hidden border-b border-slate-100">
+        <div className="container mx-auto px-4 md:px-6">
+          
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-16 flex flex-col gap-3">
+              <span className="text-[#0d8bc5] font-semibold tracking-wider text-xs md:text-sm uppercase">
+                Infrastructure & Technology
+              </span>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">
+                Manufacturing Capacities
+              </h2>
+              <p className="text-slate-500 text-sm">
+                Advanced machining machinery executing custom geometries to tight tolerance specs.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { name: 'CNC Turning & Machining', cap: 'Diameter: up to Ø400mm', detail: 'Lengths up to 3000mm on dual spindle systems.', icon: 'bi-cpu' },
+              { name: 'Precision Thread Rolling', cap: 'Sizes: M6 up to M210', detail: 'Rolling lengths up to 6000mm for continuous threads.', icon: 'bi-bezier2' },
+              { name: 'Hot Forging & Forming', cap: 'Diameter: up to Ø60mm', detail: 'Lengths up to 2000mm with certified temperature audits.', icon: 'bi-fire' },
+              { name: 'Surface Heat Treatment', cap: 'Protection Layers', detail: 'Nitration, induction hardening, and galvanic coating.', icon: 'bi-layers' }
+            ].map((cap, idx) => (
+              <ScrollReveal key={idx} delay={idx * 120}>
+                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm hover:border-[#0d8bc5]/30 transition duration-300">
+                  <div className="text-[#0d8bc5] text-2xl mb-4">
+                    <i className={`bi ${cap.icon}`}></i>
+                  </div>
+                  <h4 className="font-bold text-slate-900 text-sm mb-2">{cap.name}</h4>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-cyan-600 block mb-1">{cap.cap}</span>
+                  <p className="text-slate-500 text-xs leading-relaxed">{cap.detail}</p>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          <div className="text-center mt-10">
+            <Link to="/factory-tour" className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#0d8bc5] transition glow-button">
+              Take Virtual Factory Tour <i className="bi bi-arrow-right"></i>
+            </Link>
+          </div>
+
         </div>
       </section>
 
@@ -202,7 +327,7 @@ export default function Home() {
               { name: 'Accessories', image: '/images/rp_img_01.png', link: '/products/accessories', desc: 'Threaded rods, pins, keys, and custom industrial hardware.' }
             ].map((prod, idx) => (
               <ScrollReveal key={idx} delay={(idx % 3) * 150}>
-                <div className="group relative rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-[#0d8bc5]/30 transition-all duration-300">
+                <div className="group relative rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-[#0d8bc5]/30 transition-all duration-300 tilt-card-3d">
                   <div className="w-full h-44 rounded-xl bg-slate-50 flex items-center justify-center p-4 mb-5 border border-slate-100 overflow-hidden relative">
                     <div className="absolute inset-0 bg-[#0d8bc5]/5 opacity-0 group-hover:opacity-100 transition duration-300"></div>
                     <img src={prod.image} alt={prod.name} className="h-full w-auto object-contain group-hover:scale-110 transition-transform duration-300" />
@@ -219,7 +344,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Customer Comments */}
+      {/* Customer Comments (Refined B2B Personas) */}
       <section className="py-20 bg-white overflow-hidden">
         <div className="container mx-auto px-4 md:px-6">
           
@@ -242,12 +367,12 @@ export default function Home() {
                   "The engineering and support staff were extremely prompt and helpful. They handled our custom stud bolt material specifications and delivery requirements with absolute precision. High integrity and compliance."
                 </p>
                 <div className="flex items-center gap-3 mt-2 border-t border-slate-200/80 pt-4">
-                  <div className="h-10 w-10 rounded-full bg-slate-200 flex items-center justify-center text-slate-700 font-bold text-sm">
+                  <div className="h-10 w-10 rounded-full bg-[#0d8bc5] flex items-center justify-center text-white font-bold text-sm">
                     JD
                   </div>
                   <div>
                     <h6 className="font-bold text-slate-900 text-sm">John Doe</h6>
-                    <span className="text-slate-500 text-xs">Procurement Engineer, Heavy Industry Group</span>
+                    <span className="text-[#0d8bc5] text-xs font-semibold">Procurement Lead, Petrochemical Corporation (United Kingdom)</span>
                   </div>
                 </div>
               </div>
@@ -260,12 +385,12 @@ export default function Home() {
                   "We highly recommend Hex India for critical alloy fasteners. Their certifications are accurate and fully traceable, ensuring zero friction in our QA audits. Reliable lead times."
                 </p>
                 <div className="flex items-center gap-3 mt-2 border-t border-slate-200/80 pt-4">
-                  <div className="h-10 w-10 rounded-full bg-slate-200 flex items-center justify-center text-slate-700 font-bold text-sm">
+                  <div className="h-10 w-10 rounded-full bg-[#0d8bc5] flex items-center justify-center text-white font-bold text-sm">
                     HS
                   </div>
                   <div>
                     <h6 className="font-bold text-slate-900 text-sm">Henry Smith</h6>
-                    <span className="text-slate-500 text-xs">Operations Director, Global Energy Solutions</span>
+                    <span className="text-[#0d8bc5] text-xs font-semibold">Technical QA Manager, Subsea Pipeline Group (United Arab Emirates)</span>
                   </div>
                 </div>
               </div>
