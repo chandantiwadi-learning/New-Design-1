@@ -32,12 +32,12 @@ export default function Standards() {
       />
 
       {/* Intro & Cards Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-slate-50">
         <div className="container mx-auto px-4 md:px-6">
           
           <ScrollReveal>
             <div className="max-w-3xl mx-auto text-center mb-16 flex flex-col gap-4">
-              <span className="text-[#0d8bc5] font-semibold tracking-wider text-xs md:text-sm uppercase">
+              <span className="text-brand font-semibold tracking-wider text-xs md:text-sm uppercase">
                 Global Specifications
               </span>
               <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight">
@@ -60,14 +60,14 @@ export default function Standards() {
 
               return (
                 <ScrollReveal key={std.slug} delay={(idx % 3) * 150}>
-                  <div className="group relative rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm hover:border-[#0d8bc5]/30 hover:bg-white hover:shadow-xl transition-all duration-300 flex flex-col justify-between h-full">
+                  <div className="group relative rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-brand/30 hover:shadow-xl transition-all duration-300 flex flex-col justify-between h-full">
                     <div>
                       {/* Icon */}
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-[#0d8bc5] border border-cyan-100 mb-6 group-hover:bg-[#0d8bc5] group-hover:text-white transition duration-300">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-50 text-brand border border-slate-100 mb-6 group-hover:bg-brand group-hover:text-white transition duration-300">
                         <i className={`bi ${std.icon} text-xl`}></i>
                       </div>
 
-                      <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-[#0d8bc5] transition">
+                      <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-brand transition">
                         {std.name} Specifications
                       </h3>
                       
@@ -77,14 +77,14 @@ export default function Standards() {
 
                       {/* Standards preview list */}
                       {previewList.length > 0 && (
-                        <div className="mb-6 bg-slate-100/50 group-hover:bg-slate-50 p-4 rounded-xl border border-slate-200/50">
+                        <div className="mb-6 bg-slate-50 group-hover:bg-slate-50/50 p-4 rounded-xl border border-slate-100">
                           <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-2">
                             Popular {std.name} Metrics ({popularCount}+ total)
                           </span>
                           <div className="grid grid-cols-2 gap-2 text-xs font-semibold text-slate-600">
                             {previewList.map((item, itemIdx) => (
                               <div key={itemIdx} className="flex items-center gap-1.5 truncate">
-                                <i className="bi bi-circle-fill text-[4px] text-[#0d8bc5]"></i>
+                                <i className="bi bi-circle-fill text-[4px] text-brand"></i>
                                 {item}
                               </div>
                             ))}
@@ -99,7 +99,7 @@ export default function Standards() {
                       </span>
                       <Link 
                         to={`/standards/${std.slug}`} 
-                        className="inline-flex items-center gap-1.5 text-xs md:text-sm font-bold text-[#0d8bc5] hover:text-[#0b7bb0] transition"
+                        className="inline-flex items-center gap-1.5 text-xs md:text-sm font-bold text-brand hover:text-brand-hover transition"
                       >
                         Search Standards <i className="bi bi-chevron-right text-xs"></i>
                       </Link>
@@ -114,20 +114,20 @@ export default function Standards() {
       </section>
 
       {/* RFP Quote Banner Section */}
-      <section className="relative py-20 bg-[#0d8bc5] overflow-hidden text-center text-white">
+      <section className="relative py-20 bg-brand overflow-hidden text-center text-white">
         <ScrollReveal>
           <div className="container mx-auto px-4 md:px-6 relative z-20 flex flex-col items-center gap-6">
             <h2 className="text-2xl md:text-4xl font-extrabold max-w-3xl leading-tight">
               Looking for Custom Metric Dimensions or Pitch Tolerances?
             </h2>
-            <p className="text-cyan-50 text-sm md:text-base max-w-2xl leading-relaxed">
+            <p className="text-slate-200 text-sm md:text-base max-w-2xl leading-relaxed">
               We machine non-standard fastener geometries, specialized threads, and fine configurations. 
               Send your dimensional blueprints to our engineering team today.
             </p>
             <div className="mt-4">
               <Link 
                 to="/contact" 
-                className="rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-[#0d8bc5] shadow-lg hover:bg-slate-50 hover:scale-105 active:scale-95 transition duration-300"
+                className="rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-brand shadow-lg hover:bg-slate-50 hover:scale-105 active:scale-95 transition duration-300"
               >
                 Inquire With Drawing
               </Link>

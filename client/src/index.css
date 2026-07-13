@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand: #0d8bc5;
+  --color-brand-hover: #0879af;
+  --color-brand-light: #e6f4fc;
+  --color-brand-dark: #095f8a;
+  --color-brand-grey: #606060;
+  --color-accent: #0d8bc5;
+}
+
 @layer base {
   :root {
     font-family: 'Outfit', sans-serif;
@@ -10,18 +19,17 @@
     scroll-behavior: smooth;
   }
 
-  /* Custom Webkit Scrollbars */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #f1f5f9; /* slate-100 */
+    background: #f1f5f9;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #0d8bc5; /* brand blue */
+    background: #0d8bc5;
     border-radius: 4px;
   }
 
@@ -67,20 +75,18 @@
   transform: rotate(-60deg);
 }
 
-/* Icons inside the hexagon */
 .hex_elem_rounded > i {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   font-size: 14px;
-  color: #0d8bc5; /* Brand Blue */
+  color: #0d8bc5;
   z-index: 10;
   display: inline-block;
   transition: all 0.3s ease;
 }
 
-/* Hover and Active highlights: make hexagon borders and icons white! */
 .active-tab .hex_elem_rounded,
 .active-tab .hex_elem_rounded::before,
 .active-tab .hex_elem_rounded::after,
@@ -100,7 +106,7 @@ li:hover .hex_elem_rounded > i {
   color: #ffffff !important;
 }
 
-/* Custom UI Utilities for Redesigned Aesthetics */
+/* Utility Classes */
 .hexagon-mask {
   clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
 }
@@ -119,38 +125,18 @@ li:hover .hex_elem_rounded > i {
 .premium-card:hover {
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
   transform: translateY(-4px);
-  border-color: rgba(13, 139, 197, 0.3);
-}
-
-/* 3D Hardware Accelerated Card Tilt Effect */
-.tilt-card-3d {
-  perspective: 1000px;
-  transform-style: preserve-3d;
-  transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.5s ease;
-  will-change: transform;
-}
-
-.tilt-card-3d:hover {
-  transform: rotateY(7deg) rotateX(3deg) translateY(-6px);
-  box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.12), 0 10px 15px -5px rgba(13, 139, 197, 0.15);
-}
-
-/* 3D Floating graphic element keyframes */
-@keyframes float-3d {
-  0% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-12px) rotate(1deg);
-  }
-  100% {
-    transform: translateY(0px) rotate(0deg);
-  }
+  border-color: rgba(58, 83, 107, 0.3);
 }
 
 .animate-float-3d {
   animation: float-3d 6s ease-in-out infinite;
   will-change: transform;
+}
+
+@keyframes float-3d {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
 }
 
 /* Premium Corporate Shine button effect */
@@ -167,12 +153,7 @@ li:hover .hex_elem_rounded > i {
   left: -75%;
   width: 30%;
   height: 200%;
-  background: linear-gradient(
-    to right,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.3) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
   transform: rotate(30deg);
   transition: all 0.6s ease;
   opacity: 0;
@@ -184,7 +165,7 @@ li:hover .hex_elem_rounded > i {
 }
 
 .glow-button:hover {
-  box-shadow: 0 10px 25px -5px rgba(13, 139, 197, 0.4);
+  box-shadow: 0 10px 25px -5px rgba(58, 83, 107, 0.4);
   transform: translateY(-1.5px);
 }
 
@@ -192,18 +173,134 @@ li:hover .hex_elem_rounded > i {
 @keyframes pulse-ring {
   0% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(13, 139, 197, 0.7);
+    box-shadow: 0 0 0 0 rgba(58, 83, 107, 0.7);
   }
   70% {
     transform: scale(1);
-    box-shadow: 0 0 0 10px rgba(13, 139, 197, 0);
+    box-shadow: 0 0 0 10px rgba(58, 83, 107, 0);
   }
   100% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(13, 139, 197, 0);
+    box-shadow: 0 0 0 0 rgba(58, 83, 107, 0);
   }
 }
 
 .animate-pulse-ring {
   animation: pulse-ring 2s infinite;
+}
+
+/* ============================================= */
+/* Gebo Fasteners Inspired Product Card Styles   */
+/* ============================================= */
+.gebo-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background-color: #1a2332;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gebo-card:hover {
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5), 0 0 20px 0 rgba(58, 83, 107, 0.15);
+  transform: translateY(-4px);
+}
+
+/* The white horizontal line extending from the left edge */
+.gebo-card-line {
+  position: absolute;
+  bottom: 1.75rem;
+  left: 0;
+  height: 1.5px;
+  background-color: rgba(255, 255, 255, 0.7);
+  width: 1.5rem;
+  z-index: 20;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gebo-card:hover .gebo-card-line {
+  width: 2.25rem;
+  background-color: #ffffff;
+}
+
+/* The chevron badge (positioned right after the line) */
+.gebo-card-badge {
+  position: absolute;
+  bottom: 1rem;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  height: 2rem;
+  padding: 0 1rem 0 0.75rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  background: rgba(10, 20, 30, 0.6);
+  backdrop-filter: blur(4px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* The pointed chevron on the right side of the badge */
+.gebo-card-badge::after {
+  content: '';
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 1rem solid transparent;
+  border-bottom: 1rem solid transparent;
+  border-left: 10px solid rgba(255, 255, 255, 0.8);
+}
+
+.gebo-card:hover .gebo-card-badge {
+  border-color: #ffffff;
+  background: rgba(10, 20, 30, 0.8);
+}
+
+.gebo-card:hover .gebo-card-badge::after {
+  border-left-color: #ffffff;
+}
+
+/* ============================================= */
+/* Gebo-style Offset Image Shadow               */
+/* ============================================= */
+.offset-image-wrapper {
+  position: relative;
+}
+
+.offset-image-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 1.5rem;
+  left: -1.5rem;
+  right: 1.5rem;
+  bottom: -1.5rem;
+  border: 3px solid #0d8bc5;
+  border-radius: 0.5rem;
+  z-index: 0;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.offset-image-wrapper:hover::before {
+  top: 1rem;
+  left: -1rem;
+}
+
+/* ============================================= */
+/* Gebo-style Active Nav Indicator               */
+/* ============================================= */
+.nav-active-indicator {
+  position: relative;
+}
+
+.nav-active-indicator::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid #0d8bc5;
 }

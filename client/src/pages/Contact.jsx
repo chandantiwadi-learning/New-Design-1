@@ -121,8 +121,8 @@ export default function Contact() {
               
               {/* Branch Details */}
               <ScrollReveal>
-                <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm flex gap-5 hover:border-[#0d8bc5]/30 hover:shadow-md transition duration-300">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cyan-55 border border-cyan-100 text-[#0d8bc5] text-xl">
+                <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm flex gap-5 hover:border-brand/30 hover:shadow-md transition duration-300">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-50 border border-slate-100 text-brand text-xl">
                     <i className="bi bi-geo-alt"></i>
                   </div>
                   <div>
@@ -138,23 +138,23 @@ export default function Contact() {
 
               {/* Contact Details */}
               <ScrollReveal delay={150}>
-                <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm flex gap-5 hover:border-[#0d8bc5]/30 hover:shadow-md transition duration-300">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cyan-55 border border-cyan-100 text-[#0d8bc5] text-xl">
+                <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm flex gap-5 hover:border-brand/30 hover:shadow-md transition duration-300">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-50 border border-slate-100 text-brand text-xl">
                     <i className="bi bi-telephone"></i>
                   </div>
                   <div className="flex flex-col gap-2">
                     <h4 className="text-lg font-bold text-slate-900 mb-1">Contact Info</h4>
                     <div className="text-sm">
                       <span className="text-slate-400 block mb-0.5">Phone Lines</span>
-                      <a href="tel:+912266518841" className="text-slate-700 hover:text-[#0d8bc5] font-semibold">+91 22 6651 8841</a> / <a href="tel:+912266363268" className="text-slate-700 hover:text-[#0d8bc5] font-semibold">+91 22 6636 3268</a>
+                      <a href="tel:+912266518841" className="text-slate-700 hover:text-brand font-semibold">+91 22 6651 8841</a> / <a href="tel:+912266363268" className="text-slate-700 hover:text-brand font-semibold">+91 22 6636 3268</a>
                     </div>
                     <div className="text-sm">
                       <span className="text-slate-400 block mb-0.5">Email Address</span>
-                      <a href="mailto:sales@hexindiafasteners.com" className="text-slate-700 hover:text-[#0d8bc5] font-semibold">sales@hexindiafasteners.com</a>
+                      <a href="mailto:sales@hexindiafasteners.com" className="text-slate-700 hover:text-brand font-semibold">sales@hexindiafasteners.com</a>
                     </div>
                     <div className="text-sm">
                       <span className="text-slate-400 block mb-0.5">Web Portal</span>
-                      <a href="http://hexindiafasteners.com" className="text-slate-700 hover:text-[#0d8bc5] font-semibold" target="_blank" rel="noopener noreferrer">www.hexindiafasteners.com</a>
+                      <a href="http://hexindiafasteners.com" className="text-slate-700 hover:text-brand font-semibold" target="_blank" rel="noopener noreferrer">www.hexindiafasteners.com</a>
                     </div>
                   </div>
                 </div>
@@ -166,7 +166,7 @@ export default function Contact() {
             <div className="lg:col-span-7">
               <ScrollReveal delay={200}>
                 <div className="rounded-2xl border border-slate-200 bg-slate-50 p-8 shadow-sm">
-                  <h3 className="text-2xl font-bold text-slate-900 border-l-4 border-[#0d8bc5] pl-4 mb-6 uppercase tracking-wide">
+                  <h3 className="text-2xl font-bold text-slate-900 border-l-4 border-brand pl-4 mb-6 uppercase tracking-wide">
                     Send a Message
                   </h3>
                   
@@ -184,7 +184,7 @@ export default function Contact() {
                         placeholder="Your Name" 
                         value={formData.name}
                         onChange={handleInputChange}
-                        className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 focus:border-[#0d8bc5] focus:ring-2 focus:ring-cyan-100 focus:outline-none transition"
+                        className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 focus:border-brand focus:ring-2 focus:ring-brand/10 focus:outline-none transition"
                       />
                       <input 
                         type="email" 
@@ -192,7 +192,7 @@ export default function Contact() {
                         placeholder="Email Address" 
                         value={formData.email}
                         onChange={handleInputChange}
-                        className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 focus:border-[#0d8bc5] focus:ring-2 focus:ring-cyan-100 focus:outline-none transition"
+                        className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 focus:border-brand focus:ring-2 focus:ring-brand/10 focus:outline-none transition"
                       />
                     </div>
 
@@ -202,7 +202,7 @@ export default function Contact() {
                       placeholder="Phone Number (e.g. +91 9876543210)" 
                       value={formData.phone}
                       onChange={handleInputChange}
-                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 focus:border-[#0d8bc5] focus:ring-2 focus:ring-cyan-100 focus:outline-none transition"
+                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 focus:border-brand focus:ring-2 focus:ring-brand/10 focus:outline-none transition"
                     />
 
                     {/* Captcha code block */}
@@ -218,7 +218,7 @@ export default function Contact() {
                       <button 
                         type="button" 
                         onClick={reloadCaptcha}
-                        className="text-xs text-cyan-600 hover:text-cyan-500 transition font-medium flex items-center gap-1"
+                        className="text-xs text-brand hover:text-brand-hover transition font-medium flex items-center gap-1"
                       >
                         <i className="bi bi-arrow-clockwise"></i> Refresh
                       </button>
@@ -230,7 +230,7 @@ export default function Contact() {
                       placeholder="Enter Captcha Code Above" 
                       value={formData.security_code}
                       onChange={handleInputChange}
-                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 focus:border-[#0d8bc5] focus:ring-2 focus:ring-cyan-100 focus:outline-none transition text-center font-bold tracking-wider placeholder:font-normal"
+                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 focus:border-brand focus:ring-2 focus:ring-brand/10 focus:outline-none transition text-center font-bold tracking-wider placeholder:font-normal"
                     />
 
                     <textarea 
@@ -239,13 +239,13 @@ export default function Contact() {
                       rows="5"
                       value={formData.message}
                       onChange={handleInputChange}
-                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 focus:border-[#0d8bc5] focus:ring-2 focus:ring-cyan-100 focus:outline-none transition resize-none"
+                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 focus:border-brand focus:ring-2 focus:ring-brand/10 focus:outline-none transition resize-none"
                     ></textarea>
 
                     <button 
                       type="submit" 
                       disabled={submitting}
-                      className="w-full rounded-xl bg-[#0d8bc5] py-3.5 text-center text-sm font-semibold text-white shadow-md hover:bg-[#0b7bb0] active:scale-[0.99] disabled:bg-slate-300 disabled:shadow-none transition duration-200 cursor-pointer"
+                      className="w-full rounded-xl bg-brand py-3.5 text-center text-sm font-semibold text-white shadow-md hover:bg-brand-hover active:scale-[0.99] disabled:bg-slate-300 disabled:shadow-none transition duration-200 cursor-pointer"
                     >
                       {submitting ? 'Submitting Details...' : 'Send Inquiry Message'}
                     </button>

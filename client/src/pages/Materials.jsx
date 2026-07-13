@@ -53,11 +53,11 @@ export default function Materials() {
       />
 
       {/* Intro Section */}
-      <section className="py-20 bg-white border-b border-slate-100">
+      <section className="py-20 bg-slate-50 border-b border-slate-200">
         <div className="container mx-auto px-4 md:px-6">
           <ScrollReveal>
             <div className="max-w-3xl mx-auto text-center mb-16 flex flex-col gap-4">
-              <span className="text-[#0d8bc5] font-semibold tracking-wider text-xs md:text-sm uppercase">
+              <span className="text-brand font-semibold tracking-wider text-xs md:text-sm uppercase">
                 Engineering Materials
               </span>
               <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight">
@@ -78,7 +78,7 @@ export default function Materials() {
                 
                 {/* Group Heading */}
                 <ScrollReveal delay={50}>
-                  <div className="border-l-4 border-[#0d8bc5] pl-4 max-w-xl">
+                  <div className="border-l-4 border-brand pl-4 max-w-xl">
                     <h3 className="text-xl md:text-2xl font-extrabold text-slate-900 mb-2 uppercase tracking-wide">
                       {group.title}
                     </h3>
@@ -97,14 +97,14 @@ export default function Materials() {
 
                     return (
                       <ScrollReveal key={item.slug} delay={itemIdx * 100}>
-                        <div className="group rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm hover:border-[#0d8bc5]/30 hover:bg-white hover:shadow-xl transition-all duration-300 flex flex-col justify-between h-full">
+                        <div className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-brand/30 hover:shadow-xl transition-all duration-300 flex flex-col justify-between h-full">
                           <div>
                             {/* Icon Header */}
-                            <div className={`flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-[#0d8bc5] border border-cyan-100 mb-6 group-hover:bg-[#0d8bc5] group-hover:text-white transition duration-300`}>
+                            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-50 text-brand border border-slate-100 mb-6 group-hover:bg-brand group-hover:text-white transition duration-300">
                               <i className={`bi ${item.icon} text-xl`}></i>
                             </div>
                             
-                            <h4 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-[#0d8bc5] transition">
+                            <h4 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-brand transition">
                               {data.mainH1 || item.name}
                             </h4>
                             
@@ -119,7 +119,7 @@ export default function Materials() {
                             </span>
                             <Link 
                               to={`/material/${item.slug}`} 
-                              className="inline-flex items-center gap-1.5 text-xs md:text-sm font-bold text-[#0d8bc5] hover:text-[#0b7bb0] transition"
+                              className="inline-flex items-center gap-1.5 text-xs md:text-sm font-bold text-brand hover:text-brand-hover transition"
                             >
                               Explore Grades <i className="bi bi-chevron-right text-xs"></i>
                             </Link>
@@ -136,20 +136,20 @@ export default function Materials() {
       </section>
 
       {/* RFP Quote Banner Section */}
-      <section className="relative py-20 bg-[#0d8bc5] overflow-hidden text-center text-white">
+      <section className="relative py-20 bg-brand overflow-hidden text-center text-white">
         <ScrollReveal>
           <div className="container mx-auto px-4 md:px-6 relative z-20 flex flex-col items-center gap-6">
             <h2 className="text-2xl md:text-4xl font-extrabold max-w-3xl leading-tight">
               Looking for Rare Grades or Custom Testing Protocols?
             </h2>
-            <p className="text-cyan-50 text-sm md:text-base max-w-2xl leading-relaxed">
+            <p className="text-slate-200 text-sm md:text-base max-w-2xl leading-relaxed">
               We perform ultrasonic, PMI, radiography, and hardness testing in NABL approved labs. 
               Submit your RFQ with target test credentials today.
             </p>
             <div className="mt-4">
               <Link 
                 to="/contact" 
-                className="rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-[#0d8bc5] shadow-lg hover:bg-slate-50 hover:scale-105 active:scale-95 transition duration-300"
+                className="rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-brand shadow-lg hover:bg-slate-50 hover:scale-105 active:scale-95 transition duration-300"
               >
                 Submit RFQ Details
               </Link>

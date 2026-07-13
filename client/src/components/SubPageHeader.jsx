@@ -48,11 +48,11 @@ export default function SubPageHeader({ title, breadcrumbs = [] }) {
               {idx > 0 && <li className="text-slate-500">/</li>}
               <li>
                 {crumb.link ? (
-                  <Link to={crumb.link} className="hover:text-cyan-400 transition text-white">
+                  <Link to={crumb.link} className="hover:text-white transition text-slate-300">
                     {crumb.label}
                   </Link>
                 ) : (
-                  <span className="text-cyan-400">{crumb.label}</span>
+                  <span className="text-[#8ea4b8]">{crumb.label}</span>
                 )}
               </li>
             </React.Fragment>
